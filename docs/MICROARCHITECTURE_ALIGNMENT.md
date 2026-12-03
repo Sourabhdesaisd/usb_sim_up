@@ -1,38 +1,100 @@
-# USB PHY Micro-Architecture Alignment Review
+# Updated RTL / UVM Integration Review
 
-## Reference documents
+## Source set selected for simulation
 
-1. `USB_2_0_CDR_Micro-Architecture_v8.docx`
-2. `USB_2_0_PHY_Final_Micro-Architecture_Specification_rev3.docx`
-3. `USB_2_0_Digital_PHY_Testplan.xlsx`
+The latest `rtl_updated.zip` contains two generations of RTL files:
 
-## CDR v8 behavioral requirements
+- Legacy flat files directly under `rtl/` (for example `rtl/top.sv`, `rtl/phy_top.sv`, and `rtl/phy_tx_top.sv`).
+- The updated hierarchical Rev 3.0 implementation under `rtl/phy_top/`, `rtl/phy_tx/`, and `rtl/phy_rx/`.
 
-- One 480-MHz clock is used for all speed modes. No clock-enable is used by the CDR datapath.
-- Speed encoding is LS=`2'b00`, FS=`2'b01`, HS=`2'b10`.
-- LS uses OSR=320 and FS uses OSR=40. A two-flop synchronizer feeds an optional deglitch stage. D+ transitions restart the phase counter; D+ and D- are sampled at the centre of each bit.
-- LS/FS `cdr_strobe` is a one-clock pulse aligned with the sampled line data. The nominal period is 320 PHY clocks in LS and 40 in FS. The first strobe follows the edge detector according to the documented `sample_phase + 1` timing.
-- HS uses a 2-FF synchronizer on the rising edge and a falling-edge resample. Its `cdr_strobe` is high on every clock while HS is selected. There is no HS phase tracking.
-- CDR v8 has no lock FSM, lock output, quality output, TED, loop filter or NCO. Its top-level interface has no `enable` or `rx_serial` input.
+These files include duplicate module names. They must not be wildcard-compiled together.
 
-## PHY Rev 3.0 top-level contract
+The corrected `sim/filelist.f` explicitly compiles the updated hierarchical implementation only:
 
-- PHY logic uses `clk` at 480 MHz; the SIE interface is represented by `sie_clk_en` at a divide-by-eight (60-MHz) cadence.
-- The top-level analog receive inputs are `analog_d_plus` and `analog_d_minus`. The Rev 3.0 document explicitly says `analog_serial` and `analog_enable` no longer exist.
-- The CDR provides recovered line levels and a sample strobe to the RX datapath.
-- The transmit path uses direct SIE-to-PISO handshaking; the TX FIFO was removed.
-- The receive elastic buffer hands SIE outputs out only on `sie_clk_en`.
+- `rtl/phy_top/pkg.sv`
+- TX modules from `rtl/phy_tx/` and `rtl/phy_top/phy_tx_top.sv`
+- RX modules from `rtl/phy_rx/` and `rtl/phy_top/phy_rx_top.sv`
+- LS/FS CDR modules from `rtl/phy_rx/`
+- HS retimer from `rtl/phy_rx/hs.sv`
+- CDR mux/top from `rtl/phy_top/top_ls_fs_hs.sv`
+- Integration top from `rtl/phy_top/phy_top.sv`
+- `rtl/phy_top/usb_clk_div.sv`
 
-## Comparison with the supplied RTL archive
+## CDR v8 check
 
-The uploaded RTL ZIP (and the project's copied RTL) contains the older `usb2_cdr_top` implementation in `rtl/top.sv`. Its port list includes `enable` and `rx_serial`, and the implementation contains `usb2_cdr_error_detection`, `usb2_cdr_loop_filter`, `usb2_cdr_phase_acc` and `usb2_cdr_lock_fsm`. It also contains `en_eff = enable & (speed != 2'b10)`, which disables the CDR for HS. Its `phy_top.sv` still has `analog_enable` and `analog_serial`.
+The updated source set now contains the required `usb_cdr_top` with both branches:
 
-This does not match the CDR v8 / PHY Rev 3.0 contract. This project deliberately does not modify functional RTL or manufacture a verification-only HS sample clock. PHY-05 checks public recovered-strobe behavior instead of a non-existent v8 lock status, and should report the mismatch if the legacy source is compiled.
+- LS/FS: `usb_fs_ls_cdr_core`, OSR 320 for LS and 40 for FS, edge-resynchronised phase counter, centre sampling and one-cycle `cdr_strobe` per bit.
+- HS: `usb_hs_cdr`, two-flop rising-edge synchronizer, falling-edge resampling, and `cdr_strobe` asserted every clock while enabled.
+- `usb_cdr_top` selects HS outputs when `speed == 2'b10`; otherwise it selects LS/FS outputs.
 
-## Verification policy
+This is materially different from the legacy flat `rtl/top.sv`, which contained an LS/FS-only CDR and disabled its CDR when HS was selected. The old conclusion from the previous run log remains applicable to that legacy source set, but it does not describe the new hierarchical source set.
 
-- Preserve source testplan IDs (PHY-01..PHY-14 and PHY-16..PHY-34); the uploaded spreadsheet has no PHY-15 row.
-- Keep one independently selectable test file per populated testplan row.
-- Keep reference-model encoding/decoding independent from DUT RTL.
-- Report interface gaps as blocked or failing checks, never as passes.
-- Do not edit functional RTL to make tests pass.
+### Comment-only discrepancy
+
+The comment in `rtl/phy_top/top_ls_fs_hs.sv` says speed `0 = FS, 1 = LS`, and the comment in `rtl/phy_rx/ls_fs_top.sv` also describes the old encoding. The actual logic uses `USB_LS = 2'd0` and `USB_FS = 2'd1`, matching `usb_phy_pkg` and CDR v8. No RTL change was made; the comment discrepancy is recorded for the RTL owner.
+
+## PHY Rev 3.0 top-level interface
+
+The updated `rtl/phy_top/phy_top.sv` exposes:
+
+- `analog_d_plus`
+- `analog_d_minus`
+
+It does **not** expose the legacy `analog_enable` or `analog_serial` ports. The corrected `top/tb_top.sv` no longer connects those obsolete ports.
+
+The testbench connects the resolved two-driver bus to the two analog inputs when:
+
+- the external USB peer BFM is driving (`bus_if.device_oe`), or
+- the TX-to-RX loopback test enables `phy_if.loopback_enable`.
+
+For TX-only tests, the CDR inputs are held at the idle line state for the selected speed, preventing the DUT from receiving its own TX traffic unintentionally. This is testbench routing only; no functional DUT RTL was changed.
+
+## Full-path HS diagnosis
+
+The previous PHY-14 log was produced with the legacy flat source list. It showed TX passing at LS/FS/HS and RX passing at LS/FS but timing out at HS. The updated RTL source set includes the HS retimer, so the previous log cannot be used to judge this updated source set.
+
+The corrected testbench filelist now selects the updated CDR. After Xcelium recompilation, PHY-14 must be rerun to determine whether HS RX passes. If it still fails, inspect in order:
+
+1. `dut.dut_cdr.hs_strobe` / `dut.recovered_bit_clk`: high every clock in HS.
+2. `dut.dut_cdr.hs_dp_out` and `dut.dut_cdr.hs_dm_out`: delayed line samples from the falling-edge retimer.
+3. `dut.d_plus` / `dut.d_minus`: selected CDR outputs delivered to RX.
+4. `dut.dut_rx.sop_det`, `eop_det`, `ctl_active`, `ctl_valid`, and `ctl_data`.
+5. `phy_if.RxActive`, `RxValid`, `DataOut`, `rx_sop`, `rx_eop`, `RxError`.
+
+Do not create a testbench-generated HS strobe. The verification checks the public CDR-to-RX contract and reports a real DUT failure if the retimer does not meet it.
+
+## TX timing checker correction
+
+The previous bus monitor captured line symbols at a loop cadence derived from the expected bit period and then reported those sample timestamps as measured TX symbol timing. That sampling cadence cannot independently prove transmitter timing.
+
+The corrected bus monitor now has two distinct capture mechanisms:
+
+- Nominal bit-rate sampling, used only to reconstruct the serial symbols for independent USB wire decoding.
+- Asynchronous D+/D- transition-event capture, used for actual transition timing/jitter checks.
+
+The scoreboard checks LS/FS consecutive-transition jitter against USB 2.0 Section 7.1.13.1.1 (±25 ns LS and ±2 ns FS), paired-transition jitter (±10 ns LS and ±1 ns FS), and source-rate accuracy. Because this RTL is a high-speed-capable PHY, the TX rate check uses ±500 ppm at all supported speeds as required by USB 2.0 Section 7.1.11 for high-speed-capable functions. HS checks the digital transition grid and ±500 ppm logical rate; analog HS eye-pattern, amplitude, impedance and rise/fall compliance remain outside a pure RTL digital simulation.
+
+## Verification-only policy
+
+- The new RTL archive is copied unchanged into `rtl/`.
+- The UVM testbench, interfaces, source list, monitor, scoreboard and scripts are the only edited files.
+- No functional DUT RTL was modified to force PHY-14 to pass.
+- A clean Xcelium compile and PHY-14 rerun are still required in the user's Cadence environment; this workspace has no `xrun` executable.
+
+
+## Additional verification-quality fixes
+
+- The selected `usb_sie_clk_gen` source is now `rtl/phy_top/usb_clk_div.sv` from the updated RTL archive, not the legacy flat copy.
+- The SIE monitor records `rx_sync_err` as a separate sticky idle-time event; it is not misclassified as `rx_align_err` or attached to an individual packet. Packet comparisons check packet-scoped flags and bus-reset status; broken-SYNC tests inspect the separate `sync_error_seen` monitor flag.
+- The SVA module checks that all SIE-facing RX data, qualifiers and optional status outputs remain stable outside `sie_clk_en`, that `RxError` is only asserted while `RxActive` is high, and that speed remains stable while RX is active.
+- The TX scoreboard additionally measures the actual LS/FS EOP SE0 width from asynchronous pad transitions: FS 160..175 ns and LS 1.25..1.50 us per USB 2.0 Section 7.1.13.2.1. This is a digital timing check, not analog crossover compliance.
+
+
+## HS clocking assumption and compliance boundary
+
+CDR v8 explicitly defines the HS branch as a two-flop synchronizer plus falling-edge retimer, with no phase detector, loop filter, NCO or phase-tracking loop. Its timing overview assumes the 480 MHz `clk` is locked to the incoming HS data. The HS retimer therefore provides fixed latency and a valid sample every clock; it does not, by itself, prove reception of an arbitrary independent peer clock with frequency offset or phase drift.
+
+PHY-14 TX-to-RX loopback uses the DUT's own 480 MHz transmitter clock on the resolved bus. It verifies the new CDR mux, HS retimer, RX datapath and elastic-buffer integration for that synchronous case. It is not a substitute for a test with an independently clocked HS peer at the USB 2.0 tolerance limits. Any external-peer HS tolerance requirement beyond the clock-lock assumption must be reviewed as an architecture requirement and tested with the intended clock relationship.
+
+Digital RTL checks also do not establish HS analog eye-mask, differential amplitude, termination impedance, common-mode, or rise/fall compliance. Those require an electrical/analog model or compliance measurement.

@@ -13,10 +13,19 @@ module usb_phy_sva #(
   input logic dp,
   input logic dm,
   input logic tx_valid,
+  input logic [WIDTH-1:0] DataOut,
   input logic RxValid,
   input logic RxActive,
+  input logic RxError,
+  input logic [1:0] LineState,
   input logic rx_sop,
-  input logic rx_eop
+  input logic rx_eop,
+  input logic rx_stuff_err,
+  input logic rx_align_err,
+  input logic rx_line_err,
+  input logic rx_sync_err,
+  input logic rx_bus_reset,
+  input logic rx_eb_overflow
 );
   default clocking cb @(posedge clk); endclocking
 
@@ -63,4 +72,29 @@ module usb_phy_sva #(
   endproperty
   a_speed_stable_during_tx: assert property (p_speed_stable_during_tx)
     else $error("USB speed changed while TX packet was active");
+
+  // Rev 3.0: every SIE-facing RX output is a registered clock-enable view.
+  property p_rx_outputs_hold_without_sie_edge;
+    disable iff (!rst_n)
+    !sie_clk_en |=> $stable({DataOut,RxValid,RxActive,RxError,LineState,
+                              rx_sop,rx_eop,rx_stuff_err,rx_align_err,
+                              rx_line_err,rx_sync_err,rx_bus_reset,rx_eb_overflow});
+  endproperty
+  a_rx_outputs_hold_without_sie_edge: assert property (p_rx_outputs_hold_without_sie_edge)
+    else $error("USB RX SIE outputs changed outside sie_clk_en");
+
+  property p_rxerror_requires_active;
+    disable iff (!rst_n)
+    RxError |-> RxActive;
+  endproperty
+  a_rxerror_requires_active: assert property (p_rxerror_requires_active)
+    else $error("USB RX_ERROR asserted while RX_ACTIVE was low");
+
+  property p_speed_stable_during_rx;
+    disable iff (!rst_n)
+    RxActive |=> $stable(usb_speed);
+  endproperty
+  a_speed_stable_during_rx: assert property (p_speed_stable_during_rx)
+    else $error("USB speed changed while RX packet was active");
+
 endmodule

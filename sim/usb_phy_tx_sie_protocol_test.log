@@ -1,0 +1,554 @@
+xrun(64): 20.09-s009: (c) Copyright 1995-2021 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	20.09-s009: Started on Dec 03, 2026 at 12:32:05 IST
+xrun
+	-64bit
+	-uvm
+	-sv
+	-access +rwc
+	-coverage all
+	-timescale 1ns/1ps
+	-f filelist.f
+		-incdir ../rtl
+		-incdir ../rtl/phy_top
+		-incdir ../rtl/phy_tx
+		-incdir ../rtl/phy_rx
+		-incdir ../interface
+		-incdir ../tb
+		-incdir ../agents/sie_agent
+		-incdir ../agents/usb_bus_agent
+		-incdir ../reference_model
+		-incdir ../env
+		-incdir ../sequences
+		-incdir ../tests
+		-incdir ../assertions
+		../rtl/phy_top/pkg.sv
+		../rtl/phy_tx/bit_enable.sv
+		../rtl/phy_tx/piso.sv
+		../rtl/phy_tx/bit_stuffer.sv
+		../rtl/phy_tx/nrzi_encoder.sv
+		../rtl/phy_tx/tx_data_line_state_converter.sv
+		../rtl/phy_tx/eop.sv
+		../rtl/phy_tx/tx_phy_mux.sv
+		../rtl/phy_top/phy_tx_top.sv
+		../rtl/phy_rx/line_state_detector.sv
+		../rtl/phy_rx/bus_reset.sv
+		../rtl/phy_rx/sync_eop_detector.sv
+		../rtl/phy_rx/rx_ctrl.sv
+		../rtl/phy_rx/nrzi_decoder.sv
+		../rtl/phy_rx/bit_unstuffer.sv
+		../rtl/phy_rx/sipo.sv
+		../rtl/phy_rx/usb_elbuffer.sv
+		../rtl/phy_top/phy_rx_top.sv
+		../rtl/phy_rx/sync_deglitch.sv
+		../rtl/phy_rx/err.sv
+		../rtl/phy_rx/phase_acc.sv
+		../rtl/phy_rx/over.sv
+		../rtl/phy_rx/ls_fs_top.sv
+		../rtl/phy_rx/hs.sv
+		../rtl/phy_top/top_ls_fs_hs.sv
+		../rtl/phy_top/phy_top.sv
+		../rtl/phy_top/usb_clk_div.sv
+		../interface/usb_phy_if.sv
+		../interface/usb_bus_if.sv
+		../tb/usb_phy_tb_pkg.sv
+		../assertions/usb_phy_sva.sv
+		../top/tb_top.sv
+	-top tb_top
+	+UVM_TESTNAME=usb_phy_tx_sie_protocol_test
+	-svseed 1
+	+USB_RANDOM_PKTS=500
+	-l usb_phy_tx_sie_protocol_test.log
+
+   User defined plus("+") options:
+	+USB_RANDOM_PKTS=500
+
+Loading snapshot worklib.tb_top:sv .................... Done
+SVSEED set from command line: 1
+xmsim: *W,RNDXCELON: A newer version of the SystemVerilog constraint solver is being used which has better support for array-solving, new solve-order mechanism, and seed stability enhancements..
+xmsim: *W,DSEM2009: This SystemVerilog design is simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+xcelium> source /tools/cadence_march2021/XCELIUM2009/tools/xcelium/files/xmsimrc
+xcelium> source /tools/cadence_march2021/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/additions/sv/files/tcl/uvm_sim.tcl
+xcelium> run
+----------------------------------------------------------------
+CDNS-UVM-1.1d (20.09-s009)
+(C) 2007-2013 Mentor Graphics Corporation
+(C) 2007-2013 Cadence Design Systems, Inc.
+(C) 2006-2013 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_MUST_HAVE_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test usb_phy_tx_sie_protocol_test...
+UVM_INFO @ 0: reporter [UVMTOP] UVM testbench topology:
+-----------------------------------------------------------------------
+Name                          Type                          Size  Value
+-----------------------------------------------------------------------
+uvm_test_top                  usb_phy_tx_sie_protocol_test  -     @2856
+  envh                        usb_phy_env                   -     @2948
+    bus_agt                   usb_bus_agent                 -     @3022
+      mon                     usb_bus_monitor               -     @3250
+        tx_wire_ap            uvm_analysis_port             -     @3300
+      slave_model             usb_slave_model               -     @3119
+        coverage_ap           uvm_analysis_port             -     @3219
+        expected_rx_ap        uvm_analysis_port             -     @3168
+    coverage                  usb_phy_coverage              -     @3086
+      cov_imp                 uvm_analysis_imp              -     @3361
+    sb                        usb_phy_scoreboard            -     @3052
+      rx_expected_imp         uvm_analysis_imp_rx_expected  -     @3512
+      rx_observed_imp         uvm_analysis_imp_rx_observed  -     @3561
+      tx_expected_imp         uvm_analysis_imp_tx_expected  -     @3412
+      tx_wire_imp             uvm_analysis_imp_tx_wire      -     @3463
+    sie_agt                   usb_sie_agent                 -     @2992
+      drv                     usb_sie_driver                -     @4236
+        rsp_port              uvm_analysis_port             -     @4335
+        seq_item_port         uvm_seq_item_pull_port        -     @4286
+      mon                     usb_sie_monitor               -     @4315
+        coverage_ap           uvm_analysis_port             -     @4561
+        loopback_expected_ap  uvm_analysis_port             -     @4463
+        rx_packet_ap          uvm_analysis_port             -     @4512
+        tx_accepted_ap        uvm_analysis_port             -     @4414
+      sqr                     usb_sie_sequencer             -     @3599
+        rsp_export            uvm_analysis_export           -     @3657
+        seq_item_export       uvm_seq_item_pull_imp         -     @4205
+        arbitration_queue     array                         0     -    
+        lock_queue            array                         0     -    
+        num_last_reqs         integral                      32    'd1  
+        num_last_rsps         integral                      32    'd1  
+-----------------------------------------------------------------------
+
+UVM_INFO ../tests/usb_phy_base_test.sv(337) @ 0: uvm_test_top [USB_TEST] Starting PHY-02
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 14697411: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[0] Speed                EXPECTED={LS} ACTUAL={LS} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 14697411: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[0] Transition timing    EXPECTED={integer*N x 666.667 ns; jitter +/-25 ns / paired +/-10 ns; rate +/-500 ppm} ACTUAL={edges=11 gap_range=666.880..4668.160 ns max_grid_error=1.493 ns max_pair_error=1.920 ns avg_bit=666.880000 ns rate_error=320.0 ppm} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 14697411: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[0] EOP SE0 width        EXPECTED={1250..1500 ns} ACTUAL={SE0 width=1333.760 ns (SE0 edge[9] to J edge[10])} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 14697411: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[0] Wire protocol        EXPECTED={valid SYNC + stuffed NRZI payload + valid EOP} ACTUAL={valid decoded USB packet} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 14697411: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[0] Payload length       EXPECTED={1 bytes} ACTUAL={1 bytes} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 14697411: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[0] Payload byte[0]      EXPECTED={0xfe} ACTUAL={0xfe} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 14697411: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[0] Packet result        EXPECTED={all TX checks pass} ACTUAL={all checks passed} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 35370691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[1] Speed                EXPECTED={LS} ACTUAL={LS} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 35370691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[1] Transition timing    EXPECTED={integer*N x 666.667 ns; jitter +/-25 ns / paired +/-10 ns; rate +/-500 ppm} ACTUAL={edges=13 gap_range=666.880..4668.160 ns max_grid_error=1.493 ns max_pair_error=2.133 ns avg_bit=666.880000 ns rate_error=320.0 ppm} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 35370691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[1] EOP SE0 width        EXPECTED={1250..1500 ns} ACTUAL={SE0 width=1333.760 ns (SE0 edge[11] to J edge[12])} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 35370691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[1] Wire protocol        EXPECTED={valid SYNC + stuffed NRZI payload + valid EOP} ACTUAL={valid decoded USB packet} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 35370691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[1] Payload length       EXPECTED={2 bytes} ACTUAL={2 bytes} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 35370691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[1] Payload byte[0]      EXPECTED={0xfe} ACTUAL={0xfe} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 35370691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[1] Payload byte[1]      EXPECTED={0xfd} ACTUAL={0xfd} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 35370691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[1] Packet result        EXPECTED={all TX checks pass} ACTUAL={all checks passed} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 61379011: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[2] Speed                EXPECTED={LS} ACTUAL={LS} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 61379011: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[2] Transition timing    EXPECTED={integer*N x 666.667 ns; jitter +/-25 ns / paired +/-10 ns; rate +/-500 ppm} ACTUAL={edges=14 gap_range=666.880..4668.160 ns max_grid_error=1.493 ns max_pair_error=2.133 ns avg_bit=666.880000 ns rate_error=320.0 ppm} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 61379011: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[2] EOP SE0 width        EXPECTED={1250..1500 ns} ACTUAL={SE0 width=1333.760 ns (SE0 edge[12] to J edge[13])} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 61379011: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[2] Wire protocol        EXPECTED={valid SYNC + stuffed NRZI payload + valid EOP} ACTUAL={valid decoded USB packet} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 61379011: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[2] Payload length       EXPECTED={3 bytes} ACTUAL={3 bytes} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 61379011: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[2] Payload byte[0]      EXPECTED={0xfe} ACTUAL={0xfe} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 61379011: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[2] Payload byte[1]      EXPECTED={0xfd} ACTUAL={0xfd} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 61379011: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[2] Payload byte[2]      EXPECTED={0xfb} ACTUAL={0xfb} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 61379011: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[2] Packet result        EXPECTED={all TX checks pass} ACTUAL={all checks passed} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 164745411: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[3] Speed                EXPECTED={LS} ACTUAL={LS} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 164745411: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[3] Transition timing    EXPECTED={integer*N x 666.667 ns; jitter +/-25 ns / paired +/-10 ns; rate +/-500 ppm} ACTUAL={edges=39 gap_range=666.880..4668.160 ns max_grid_error=1.493 ns max_pair_error=2.133 ns avg_bit=666.880000 ns rate_error=320.0 ppm} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 164745411: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[3] EOP SE0 width        EXPECTED={1250..1500 ns} ACTUAL={SE0 width=1333.760 ns (SE0 edge[37] to J edge[38])} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 164745411: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[3] Wire protocol        EXPECTED={valid SYNC + stuffed NRZI payload + valid EOP} ACTUAL={valid decoded USB packet} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 164745411: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[3] Payload length       EXPECTED={16 bytes} ACTUAL={16 bytes} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 164745411: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[3] Payload byte[0]      EXPECTED={0xfe} ACTUAL={0xfe} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 164745411: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[3] Payload byte[1]      EXPECTED={0xfd} ACTUAL={0xfd} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 164745411: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[3] Payload byte[2]      EXPECTED={0xfb} ACTUAL={0xfb} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 164745411: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[3] Payload byte[3]      EXPECTED={0xf7} ACTUAL={0xf7} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 164745411: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[3] Payload byte[4]      EXPECTED={0xef} ACTUAL={0xef} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 164745411: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[3] Payload byte[5]      EXPECTED={0xdf} ACTUAL={0xdf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 164745411: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[3] Payload byte[6]      EXPECTED={0xbf} ACTUAL={0xbf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 164745411: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[3] Payload byte[7]      EXPECTED={0x7f} ACTUAL={0x7f} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 164745411: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[3] Payload byte[8]      EXPECTED={0xfe} ACTUAL={0xfe} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 164745411: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[3] Payload byte[9]      EXPECTED={0xfd} ACTUAL={0xfd} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 164745411: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[3] Payload byte[10]     EXPECTED={0xfb} ACTUAL={0xfb} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 164745411: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[3] Payload byte[11]     EXPECTED={0xf7} ACTUAL={0xf7} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 164745411: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[3] Payload byte[12]     EXPECTED={0xef} ACTUAL={0xef} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 164745411: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[3] Payload byte[13]     EXPECTED={0xdf} ACTUAL={0xdf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 164745411: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[3] Payload byte[14]     EXPECTED={0xbf} ACTUAL={0xbf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 164745411: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[3] Payload byte[15]     EXPECTED={0x7f} ACTUAL={0x7f} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 164745411: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[3] Packet result        EXPECTED={all TX checks pass} ACTUAL={all checks passed} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Speed                EXPECTED={LS} ACTUAL={LS} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Transition timing    EXPECTED={integer*N x 666.667 ns; jitter +/-25 ns / paired +/-10 ns; rate +/-500 ppm} ACTUAL={edges=129 gap_range=666.880..4668.160 ns max_grid_error=1.493 ns max_pair_error=2.133 ns avg_bit=666.880000 ns rate_error=320.0 ppm} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] EOP SE0 width        EXPECTED={1250..1500 ns} ACTUAL={SE0 width=1333.760 ns (SE0 edge[127] to J edge[128])} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Wire protocol        EXPECTED={valid SYNC + stuffed NRZI payload + valid EOP} ACTUAL={valid decoded USB packet} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload length       EXPECTED={64 bytes} ACTUAL={64 bytes} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[0]      EXPECTED={0xfe} ACTUAL={0xfe} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[1]      EXPECTED={0xfd} ACTUAL={0xfd} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[2]      EXPECTED={0xfb} ACTUAL={0xfb} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[3]      EXPECTED={0xf7} ACTUAL={0xf7} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[4]      EXPECTED={0xef} ACTUAL={0xef} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[5]      EXPECTED={0xdf} ACTUAL={0xdf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[6]      EXPECTED={0xbf} ACTUAL={0xbf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[7]      EXPECTED={0x7f} ACTUAL={0x7f} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[8]      EXPECTED={0xfe} ACTUAL={0xfe} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[9]      EXPECTED={0xfd} ACTUAL={0xfd} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[10]     EXPECTED={0xfb} ACTUAL={0xfb} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[11]     EXPECTED={0xf7} ACTUAL={0xf7} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[12]     EXPECTED={0xef} ACTUAL={0xef} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[13]     EXPECTED={0xdf} ACTUAL={0xdf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[14]     EXPECTED={0xbf} ACTUAL={0xbf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[15]     EXPECTED={0x7f} ACTUAL={0x7f} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[16]     EXPECTED={0xfe} ACTUAL={0xfe} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[17]     EXPECTED={0xfd} ACTUAL={0xfd} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[18]     EXPECTED={0xfb} ACTUAL={0xfb} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[19]     EXPECTED={0xf7} ACTUAL={0xf7} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[20]     EXPECTED={0xef} ACTUAL={0xef} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[21]     EXPECTED={0xdf} ACTUAL={0xdf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[22]     EXPECTED={0xbf} ACTUAL={0xbf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[23]     EXPECTED={0x7f} ACTUAL={0x7f} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[24]     EXPECTED={0xfe} ACTUAL={0xfe} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[25]     EXPECTED={0xfd} ACTUAL={0xfd} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[26]     EXPECTED={0xfb} ACTUAL={0xfb} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[27]     EXPECTED={0xf7} ACTUAL={0xf7} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[28]     EXPECTED={0xef} ACTUAL={0xef} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[29]     EXPECTED={0xdf} ACTUAL={0xdf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[30]     EXPECTED={0xbf} ACTUAL={0xbf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[31]     EXPECTED={0x7f} ACTUAL={0x7f} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[32]     EXPECTED={0xfe} ACTUAL={0xfe} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[33]     EXPECTED={0xfd} ACTUAL={0xfd} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[34]     EXPECTED={0xfb} ACTUAL={0xfb} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[35]     EXPECTED={0xf7} ACTUAL={0xf7} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[36]     EXPECTED={0xef} ACTUAL={0xef} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[37]     EXPECTED={0xdf} ACTUAL={0xdf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[38]     EXPECTED={0xbf} ACTUAL={0xbf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[39]     EXPECTED={0x7f} ACTUAL={0x7f} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[40]     EXPECTED={0xfe} ACTUAL={0xfe} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[41]     EXPECTED={0xfd} ACTUAL={0xfd} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[42]     EXPECTED={0xfb} ACTUAL={0xfb} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[43]     EXPECTED={0xf7} ACTUAL={0xf7} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[44]     EXPECTED={0xef} ACTUAL={0xef} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[45]     EXPECTED={0xdf} ACTUAL={0xdf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[46]     EXPECTED={0xbf} ACTUAL={0xbf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[47]     EXPECTED={0x7f} ACTUAL={0x7f} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[48]     EXPECTED={0xfe} ACTUAL={0xfe} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[49]     EXPECTED={0xfd} ACTUAL={0xfd} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[50]     EXPECTED={0xfb} ACTUAL={0xfb} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[51]     EXPECTED={0xf7} ACTUAL={0xf7} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[52]     EXPECTED={0xef} ACTUAL={0xef} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[53]     EXPECTED={0xdf} ACTUAL={0xdf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[54]     EXPECTED={0xbf} ACTUAL={0xbf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[55]     EXPECTED={0x7f} ACTUAL={0x7f} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[56]     EXPECTED={0xfe} ACTUAL={0xfe} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[57]     EXPECTED={0xfd} ACTUAL={0xfd} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[58]     EXPECTED={0xfb} ACTUAL={0xfb} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[59]     EXPECTED={0xf7} ACTUAL={0xf7} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[60]     EXPECTED={0xef} ACTUAL={0xef} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[61]     EXPECTED={0xdf} ACTUAL={0xdf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[62]     EXPECTED={0xbf} ACTUAL={0xbf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Payload byte[63]     EXPECTED={0x7f} ACTUAL={0x7f} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 552202691: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[4] Packet result        EXPECTED={all TX checks pass} ACTUAL={all checks passed} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 554036611: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[5] Speed                EXPECTED={FS} ACTUAL={FS} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 554036611: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[5] Transition timing    EXPECTED={integer*N x 83.333 ns; jitter +/-2 ns / paired +/-1 ns; rate +/-500 ppm} ACTUAL={edges=11 gap_range=83.360..583.520 ns max_grid_error=0.187 ns max_pair_error=0.240 ns avg_bit=83.360000 ns rate_error=320.0 ppm} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 554036611: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[5] EOP SE0 width        EXPECTED={160..175 ns} ACTUAL={SE0 width=166.720 ns (SE0 edge[9] to J edge[10])} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 554036611: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[5] Wire protocol        EXPECTED={valid SYNC + stuffed NRZI payload + valid EOP} ACTUAL={valid decoded USB packet} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 554036611: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[5] Payload length       EXPECTED={1 bytes} ACTUAL={1 bytes} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 554036611: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[5] Payload byte[0]      EXPECTED={0xfe} ACTUAL={0xfe} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 554036611: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[5] Packet result        EXPECTED={all TX checks pass} ACTUAL={all checks passed} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 556620771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[6] Speed                EXPECTED={FS} ACTUAL={FS} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 556620771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[6] Transition timing    EXPECTED={integer*N x 83.333 ns; jitter +/-2 ns / paired +/-1 ns; rate +/-500 ppm} ACTUAL={edges=13 gap_range=83.360..583.520 ns max_grid_error=0.187 ns max_pair_error=0.267 ns avg_bit=83.360000 ns rate_error=320.0 ppm} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 556620771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[6] EOP SE0 width        EXPECTED={160..175 ns} ACTUAL={SE0 width=166.720 ns (SE0 edge[11] to J edge[12])} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 556620771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[6] Wire protocol        EXPECTED={valid SYNC + stuffed NRZI payload + valid EOP} ACTUAL={valid decoded USB packet} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 556620771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[6] Payload length       EXPECTED={2 bytes} ACTUAL={2 bytes} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 556620771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[6] Payload byte[0]      EXPECTED={0xfe} ACTUAL={0xfe} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 556620771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[6] Payload byte[1]      EXPECTED={0xfd} ACTUAL={0xfd} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 556620771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[6] Packet result        EXPECTED={all TX checks pass} ACTUAL={all checks passed} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 559871811: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[7] Speed                EXPECTED={FS} ACTUAL={FS} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 559871811: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[7] Transition timing    EXPECTED={integer*N x 83.333 ns; jitter +/-2 ns / paired +/-1 ns; rate +/-500 ppm} ACTUAL={edges=14 gap_range=83.360..583.520 ns max_grid_error=0.187 ns max_pair_error=0.267 ns avg_bit=83.360000 ns rate_error=320.0 ppm} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 559871811: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[7] EOP SE0 width        EXPECTED={160..175 ns} ACTUAL={SE0 width=166.720 ns (SE0 edge[12] to J edge[13])} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 559871811: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[7] Wire protocol        EXPECTED={valid SYNC + stuffed NRZI payload + valid EOP} ACTUAL={valid decoded USB packet} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 559871811: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[7] Payload length       EXPECTED={3 bytes} ACTUAL={3 bytes} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 559871811: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[7] Payload byte[0]      EXPECTED={0xfe} ACTUAL={0xfe} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 559871811: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[7] Payload byte[1]      EXPECTED={0xfd} ACTUAL={0xfd} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 559871811: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[7] Payload byte[2]      EXPECTED={0xfb} ACTUAL={0xfb} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 559871811: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[7] Packet result        EXPECTED={all TX checks pass} ACTUAL={all checks passed} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 572792611: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[8] Speed                EXPECTED={FS} ACTUAL={FS} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 572792611: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[8] Transition timing    EXPECTED={integer*N x 83.333 ns; jitter +/-2 ns / paired +/-1 ns; rate +/-500 ppm} ACTUAL={edges=39 gap_range=83.360..583.520 ns max_grid_error=0.187 ns max_pair_error=0.267 ns avg_bit=83.360000 ns rate_error=320.0 ppm} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 572792611: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[8] EOP SE0 width        EXPECTED={160..175 ns} ACTUAL={SE0 width=166.720 ns (SE0 edge[37] to J edge[38])} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 572792611: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[8] Wire protocol        EXPECTED={valid SYNC + stuffed NRZI payload + valid EOP} ACTUAL={valid decoded USB packet} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 572792611: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[8] Payload length       EXPECTED={16 bytes} ACTUAL={16 bytes} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 572792611: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[8] Payload byte[0]      EXPECTED={0xfe} ACTUAL={0xfe} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 572792611: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[8] Payload byte[1]      EXPECTED={0xfd} ACTUAL={0xfd} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 572792611: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[8] Payload byte[2]      EXPECTED={0xfb} ACTUAL={0xfb} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 572792611: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[8] Payload byte[3]      EXPECTED={0xf7} ACTUAL={0xf7} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 572792611: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[8] Payload byte[4]      EXPECTED={0xef} ACTUAL={0xef} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 572792611: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[8] Payload byte[5]      EXPECTED={0xdf} ACTUAL={0xdf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 572792611: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[8] Payload byte[6]      EXPECTED={0xbf} ACTUAL={0xbf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 572792611: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[8] Payload byte[7]      EXPECTED={0x7f} ACTUAL={0x7f} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 572792611: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[8] Payload byte[8]      EXPECTED={0xfe} ACTUAL={0xfe} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 572792611: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[8] Payload byte[9]      EXPECTED={0xfd} ACTUAL={0xfd} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 572792611: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[8] Payload byte[10]     EXPECTED={0xfb} ACTUAL={0xfb} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 572792611: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[8] Payload byte[11]     EXPECTED={0xf7} ACTUAL={0xf7} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 572792611: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[8] Payload byte[12]     EXPECTED={0xef} ACTUAL={0xef} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 572792611: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[8] Payload byte[13]     EXPECTED={0xdf} ACTUAL={0xdf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 572792611: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[8] Payload byte[14]     EXPECTED={0xbf} ACTUAL={0xbf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 572792611: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[8] Payload byte[15]     EXPECTED={0x7f} ACTUAL={0x7f} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 572792611: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[8] Packet result        EXPECTED={all TX checks pass} ACTUAL={all checks passed} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Speed                EXPECTED={FS} ACTUAL={FS} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Transition timing    EXPECTED={integer*N x 83.333 ns; jitter +/-2 ns / paired +/-1 ns; rate +/-500 ppm} ACTUAL={edges=129 gap_range=83.360..583.520 ns max_grid_error=0.187 ns max_pair_error=0.267 ns avg_bit=83.360000 ns rate_error=320.0 ppm} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] EOP SE0 width        EXPECTED={160..175 ns} ACTUAL={SE0 width=166.720 ns (SE0 edge[127] to J edge[128])} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Wire protocol        EXPECTED={valid SYNC + stuffed NRZI payload + valid EOP} ACTUAL={valid decoded USB packet} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload length       EXPECTED={64 bytes} ACTUAL={64 bytes} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[0]      EXPECTED={0xfe} ACTUAL={0xfe} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[1]      EXPECTED={0xfd} ACTUAL={0xfd} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[2]      EXPECTED={0xfb} ACTUAL={0xfb} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[3]      EXPECTED={0xf7} ACTUAL={0xf7} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[4]      EXPECTED={0xef} ACTUAL={0xef} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[5]      EXPECTED={0xdf} ACTUAL={0xdf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[6]      EXPECTED={0xbf} ACTUAL={0xbf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[7]      EXPECTED={0x7f} ACTUAL={0x7f} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[8]      EXPECTED={0xfe} ACTUAL={0xfe} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[9]      EXPECTED={0xfd} ACTUAL={0xfd} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[10]     EXPECTED={0xfb} ACTUAL={0xfb} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[11]     EXPECTED={0xf7} ACTUAL={0xf7} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[12]     EXPECTED={0xef} ACTUAL={0xef} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[13]     EXPECTED={0xdf} ACTUAL={0xdf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[14]     EXPECTED={0xbf} ACTUAL={0xbf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[15]     EXPECTED={0x7f} ACTUAL={0x7f} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[16]     EXPECTED={0xfe} ACTUAL={0xfe} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[17]     EXPECTED={0xfd} ACTUAL={0xfd} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[18]     EXPECTED={0xfb} ACTUAL={0xfb} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[19]     EXPECTED={0xf7} ACTUAL={0xf7} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[20]     EXPECTED={0xef} ACTUAL={0xef} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[21]     EXPECTED={0xdf} ACTUAL={0xdf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[22]     EXPECTED={0xbf} ACTUAL={0xbf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[23]     EXPECTED={0x7f} ACTUAL={0x7f} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[24]     EXPECTED={0xfe} ACTUAL={0xfe} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[25]     EXPECTED={0xfd} ACTUAL={0xfd} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[26]     EXPECTED={0xfb} ACTUAL={0xfb} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[27]     EXPECTED={0xf7} ACTUAL={0xf7} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[28]     EXPECTED={0xef} ACTUAL={0xef} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[29]     EXPECTED={0xdf} ACTUAL={0xdf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[30]     EXPECTED={0xbf} ACTUAL={0xbf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[31]     EXPECTED={0x7f} ACTUAL={0x7f} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[32]     EXPECTED={0xfe} ACTUAL={0xfe} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[33]     EXPECTED={0xfd} ACTUAL={0xfd} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[34]     EXPECTED={0xfb} ACTUAL={0xfb} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[35]     EXPECTED={0xf7} ACTUAL={0xf7} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[36]     EXPECTED={0xef} ACTUAL={0xef} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[37]     EXPECTED={0xdf} ACTUAL={0xdf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[38]     EXPECTED={0xbf} ACTUAL={0xbf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[39]     EXPECTED={0x7f} ACTUAL={0x7f} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[40]     EXPECTED={0xfe} ACTUAL={0xfe} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[41]     EXPECTED={0xfd} ACTUAL={0xfd} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[42]     EXPECTED={0xfb} ACTUAL={0xfb} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[43]     EXPECTED={0xf7} ACTUAL={0xf7} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[44]     EXPECTED={0xef} ACTUAL={0xef} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[45]     EXPECTED={0xdf} ACTUAL={0xdf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[46]     EXPECTED={0xbf} ACTUAL={0xbf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[47]     EXPECTED={0x7f} ACTUAL={0x7f} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[48]     EXPECTED={0xfe} ACTUAL={0xfe} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[49]     EXPECTED={0xfd} ACTUAL={0xfd} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[50]     EXPECTED={0xfb} ACTUAL={0xfb} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[51]     EXPECTED={0xf7} ACTUAL={0xf7} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[52]     EXPECTED={0xef} ACTUAL={0xef} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[53]     EXPECTED={0xdf} ACTUAL={0xdf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[54]     EXPECTED={0xbf} ACTUAL={0xbf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[55]     EXPECTED={0x7f} ACTUAL={0x7f} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[56]     EXPECTED={0xfe} ACTUAL={0xfe} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[57]     EXPECTED={0xfd} ACTUAL={0xfd} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[58]     EXPECTED={0xfb} ACTUAL={0xfb} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[59]     EXPECTED={0xf7} ACTUAL={0xf7} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[60]     EXPECTED={0xef} ACTUAL={0xef} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[61]     EXPECTED={0xdf} ACTUAL={0xdf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[62]     EXPECTED={0xbf} ACTUAL={0xbf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Payload byte[63]     EXPECTED={0x7f} ACTUAL={0x7f} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621224771: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[9] Packet result        EXPECTED={all TX checks pass} ACTUAL={all checks passed} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621335223: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[10] Speed                EXPECTED={HS} ACTUAL={HS} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621335223: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[10] Transition timing    EXPECTED={480-MHz edge grid (2.083 ns/bit); rate +/-500 ppm; analog eye not modeled} ACTUAL={edges=34 gap_range=2.084..14.588 ns max_grid_error=0.005 ns max_pair_error=0.000 ns avg_bit=2.084000 ns rate_error=320.0 ppm, first_bad_interval=31} RESULT=FAIL
+UVM_ERROR ../env/usb_phy_scoreboard.sv(251) @ 621335223: uvm_test_top.envh.sb [USB_TX_SB] TX actual pad-transition timing failed: expected 480-MHz edge grid (2.083 ns/bit); rate +/-500 ppm; analog eye not modeled actual edges=34 gap_range=2.084..14.588 ns max_grid_error=0.005 ns max_pair_error=0.000 ns avg_bit=2.084000 ns rate_error=320.0 ppm, first_bad_interval=31
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621335223: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[10] Wire protocol        EXPECTED={valid SYNC + stuffed NRZI payload + valid EOP} ACTUAL={valid decoded USB packet} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621335223: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[10] Payload length       EXPECTED={1 bytes} ACTUAL={1 bytes} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621335223: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[10] Payload byte[0]      EXPECTED={0xfe} ACTUAL={0xfe} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621335223: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[10] Packet result        EXPECTED={all TX checks pass} ACTUAL={1 check(s) failed} RESULT=FAIL
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621462347: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[11] Speed                EXPECTED={HS} ACTUAL={HS} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621462347: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[11] Transition timing    EXPECTED={480-MHz edge grid (2.083 ns/bit); rate +/-500 ppm; analog eye not modeled} ACTUAL={edges=36 gap_range=2.084..14.588 ns max_grid_error=0.005 ns max_pair_error=0.000 ns avg_bit=2.084000 ns rate_error=320.0 ppm, first_bad_interval=31} RESULT=FAIL
+UVM_ERROR ../env/usb_phy_scoreboard.sv(251) @ 621462347: uvm_test_top.envh.sb [USB_TX_SB] TX actual pad-transition timing failed: expected 480-MHz edge grid (2.083 ns/bit); rate +/-500 ppm; analog eye not modeled actual edges=36 gap_range=2.084..14.588 ns max_grid_error=0.005 ns max_pair_error=0.000 ns avg_bit=2.084000 ns rate_error=320.0 ppm, first_bad_interval=31
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621462347: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[11] Wire protocol        EXPECTED={valid SYNC + stuffed NRZI payload + valid EOP} ACTUAL={valid decoded USB packet} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621462347: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[11] Payload length       EXPECTED={2 bytes} ACTUAL={2 bytes} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621462347: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[11] Payload byte[0]      EXPECTED={0xfe} ACTUAL={0xfe} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621462347: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[11] Payload byte[1]      EXPECTED={0xfd} ACTUAL={0xfd} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621462347: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[11] Packet result        EXPECTED={all TX checks pass} ACTUAL={1 check(s) failed} RESULT=FAIL
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621606143: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[12] Speed                EXPECTED={HS} ACTUAL={HS} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621606143: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[12] Transition timing    EXPECTED={480-MHz edge grid (2.083 ns/bit); rate +/-500 ppm; analog eye not modeled} ACTUAL={edges=37 gap_range=2.084..14.588 ns max_grid_error=0.005 ns max_pair_error=0.000 ns avg_bit=2.084000 ns rate_error=320.0 ppm, first_bad_interval=31} RESULT=FAIL
+UVM_ERROR ../env/usb_phy_scoreboard.sv(251) @ 621606143: uvm_test_top.envh.sb [USB_TX_SB] TX actual pad-transition timing failed: expected 480-MHz edge grid (2.083 ns/bit); rate +/-500 ppm; analog eye not modeled actual edges=37 gap_range=2.084..14.588 ns max_grid_error=0.005 ns max_pair_error=0.000 ns avg_bit=2.084000 ns rate_error=320.0 ppm, first_bad_interval=31
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621606143: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[12] Wire protocol        EXPECTED={valid SYNC + stuffed NRZI payload + valid EOP} ACTUAL={valid decoded USB packet} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621606143: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[12] Payload length       EXPECTED={3 bytes} ACTUAL={3 bytes} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621606143: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[12] Payload byte[0]      EXPECTED={0xfe} ACTUAL={0xfe} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621606143: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[12] Payload byte[1]      EXPECTED={0xfd} ACTUAL={0xfd} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621606143: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[12] Payload byte[2]      EXPECTED={0xfb} ACTUAL={0xfb} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621606143: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[12] Packet result        EXPECTED={all TX checks pass} ACTUAL={1 check(s) failed} RESULT=FAIL
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621991683: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[13] Speed                EXPECTED={HS} ACTUAL={HS} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621991683: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[13] Transition timing    EXPECTED={480-MHz edge grid (2.083 ns/bit); rate +/-500 ppm; analog eye not modeled} ACTUAL={edges=62 gap_range=2.084..14.588 ns max_grid_error=0.005 ns max_pair_error=0.000 ns avg_bit=2.084000 ns rate_error=320.0 ppm, first_bad_interval=31} RESULT=FAIL
+UVM_ERROR ../env/usb_phy_scoreboard.sv(251) @ 621991683: uvm_test_top.envh.sb [USB_TX_SB] TX actual pad-transition timing failed: expected 480-MHz edge grid (2.083 ns/bit); rate +/-500 ppm; analog eye not modeled actual edges=62 gap_range=2.084..14.588 ns max_grid_error=0.005 ns max_pair_error=0.000 ns avg_bit=2.084000 ns rate_error=320.0 ppm, first_bad_interval=31
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621991683: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[13] Wire protocol        EXPECTED={valid SYNC + stuffed NRZI payload + valid EOP} ACTUAL={valid decoded USB packet} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621991683: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[13] Payload length       EXPECTED={16 bytes} ACTUAL={16 bytes} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621991683: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[13] Payload byte[0]      EXPECTED={0xfe} ACTUAL={0xfe} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621991683: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[13] Payload byte[1]      EXPECTED={0xfd} ACTUAL={0xfd} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621991683: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[13] Payload byte[2]      EXPECTED={0xfb} ACTUAL={0xfb} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621991683: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[13] Payload byte[3]      EXPECTED={0xf7} ACTUAL={0xf7} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621991683: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[13] Payload byte[4]      EXPECTED={0xef} ACTUAL={0xef} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621991683: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[13] Payload byte[5]      EXPECTED={0xdf} ACTUAL={0xdf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621991683: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[13] Payload byte[6]      EXPECTED={0xbf} ACTUAL={0xbf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621991683: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[13] Payload byte[7]      EXPECTED={0x7f} ACTUAL={0x7f} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621991683: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[13] Payload byte[8]      EXPECTED={0xfe} ACTUAL={0xfe} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621991683: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[13] Payload byte[9]      EXPECTED={0xfd} ACTUAL={0xfd} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621991683: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[13] Payload byte[10]     EXPECTED={0xfb} ACTUAL={0xfb} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621991683: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[13] Payload byte[11]     EXPECTED={0xf7} ACTUAL={0xf7} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621991683: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[13] Payload byte[12]     EXPECTED={0xef} ACTUAL={0xef} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621991683: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[13] Payload byte[13]     EXPECTED={0xdf} ACTUAL={0xdf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621991683: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[13] Payload byte[14]     EXPECTED={0xbf} ACTUAL={0xbf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621991683: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[13] Payload byte[15]     EXPECTED={0x7f} ACTUAL={0x7f} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 621991683: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[13] Packet result        EXPECTED={all TX checks pass} ACTUAL={1 check(s) failed} RESULT=FAIL
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Speed                EXPECTED={HS} ACTUAL={HS} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Transition timing    EXPECTED={480-MHz edge grid (2.083 ns/bit); rate +/-500 ppm; analog eye not modeled} ACTUAL={edges=152 gap_range=2.084..14.588 ns max_grid_error=0.005 ns max_pair_error=0.000 ns avg_bit=2.084000 ns rate_error=320.0 ppm, first_bad_interval=31} RESULT=FAIL
+UVM_ERROR ../env/usb_phy_scoreboard.sv(251) @ 623265007: uvm_test_top.envh.sb [USB_TX_SB] TX actual pad-transition timing failed: expected 480-MHz edge grid (2.083 ns/bit); rate +/-500 ppm; analog eye not modeled actual edges=152 gap_range=2.084..14.588 ns max_grid_error=0.005 ns max_pair_error=0.000 ns avg_bit=2.084000 ns rate_error=320.0 ppm, first_bad_interval=31
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Wire protocol        EXPECTED={valid SYNC + stuffed NRZI payload + valid EOP} ACTUAL={valid decoded USB packet} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload length       EXPECTED={64 bytes} ACTUAL={64 bytes} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[0]      EXPECTED={0xfe} ACTUAL={0xfe} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[1]      EXPECTED={0xfd} ACTUAL={0xfd} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[2]      EXPECTED={0xfb} ACTUAL={0xfb} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[3]      EXPECTED={0xf7} ACTUAL={0xf7} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[4]      EXPECTED={0xef} ACTUAL={0xef} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[5]      EXPECTED={0xdf} ACTUAL={0xdf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[6]      EXPECTED={0xbf} ACTUAL={0xbf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[7]      EXPECTED={0x7f} ACTUAL={0x7f} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[8]      EXPECTED={0xfe} ACTUAL={0xfe} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[9]      EXPECTED={0xfd} ACTUAL={0xfd} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[10]     EXPECTED={0xfb} ACTUAL={0xfb} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[11]     EXPECTED={0xf7} ACTUAL={0xf7} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[12]     EXPECTED={0xef} ACTUAL={0xef} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[13]     EXPECTED={0xdf} ACTUAL={0xdf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[14]     EXPECTED={0xbf} ACTUAL={0xbf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[15]     EXPECTED={0x7f} ACTUAL={0x7f} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[16]     EXPECTED={0xfe} ACTUAL={0xfe} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[17]     EXPECTED={0xfd} ACTUAL={0xfd} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[18]     EXPECTED={0xfb} ACTUAL={0xfb} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[19]     EXPECTED={0xf7} ACTUAL={0xf7} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[20]     EXPECTED={0xef} ACTUAL={0xef} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[21]     EXPECTED={0xdf} ACTUAL={0xdf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[22]     EXPECTED={0xbf} ACTUAL={0xbf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[23]     EXPECTED={0x7f} ACTUAL={0x7f} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[24]     EXPECTED={0xfe} ACTUAL={0xfe} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[25]     EXPECTED={0xfd} ACTUAL={0xfd} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[26]     EXPECTED={0xfb} ACTUAL={0xfb} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[27]     EXPECTED={0xf7} ACTUAL={0xf7} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[28]     EXPECTED={0xef} ACTUAL={0xef} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[29]     EXPECTED={0xdf} ACTUAL={0xdf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[30]     EXPECTED={0xbf} ACTUAL={0xbf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[31]     EXPECTED={0x7f} ACTUAL={0x7f} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[32]     EXPECTED={0xfe} ACTUAL={0xfe} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[33]     EXPECTED={0xfd} ACTUAL={0xfd} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[34]     EXPECTED={0xfb} ACTUAL={0xfb} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[35]     EXPECTED={0xf7} ACTUAL={0xf7} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[36]     EXPECTED={0xef} ACTUAL={0xef} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[37]     EXPECTED={0xdf} ACTUAL={0xdf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[38]     EXPECTED={0xbf} ACTUAL={0xbf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[39]     EXPECTED={0x7f} ACTUAL={0x7f} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[40]     EXPECTED={0xfe} ACTUAL={0xfe} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[41]     EXPECTED={0xfd} ACTUAL={0xfd} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[42]     EXPECTED={0xfb} ACTUAL={0xfb} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[43]     EXPECTED={0xf7} ACTUAL={0xf7} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[44]     EXPECTED={0xef} ACTUAL={0xef} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[45]     EXPECTED={0xdf} ACTUAL={0xdf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[46]     EXPECTED={0xbf} ACTUAL={0xbf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[47]     EXPECTED={0x7f} ACTUAL={0x7f} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[48]     EXPECTED={0xfe} ACTUAL={0xfe} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[49]     EXPECTED={0xfd} ACTUAL={0xfd} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[50]     EXPECTED={0xfb} ACTUAL={0xfb} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[51]     EXPECTED={0xf7} ACTUAL={0xf7} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[52]     EXPECTED={0xef} ACTUAL={0xef} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[53]     EXPECTED={0xdf} ACTUAL={0xdf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[54]     EXPECTED={0xbf} ACTUAL={0xbf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[55]     EXPECTED={0x7f} ACTUAL={0x7f} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[56]     EXPECTED={0xfe} ACTUAL={0xfe} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[57]     EXPECTED={0xfd} ACTUAL={0xfd} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[58]     EXPECTED={0xfb} ACTUAL={0xfb} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[59]     EXPECTED={0xf7} ACTUAL={0xf7} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[60]     EXPECTED={0xef} ACTUAL={0xef} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[61]     EXPECTED={0xdf} ACTUAL={0xdf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[62]     EXPECTED={0xbf} ACTUAL={0xbf} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Payload byte[63]     EXPECTED={0x7f} ACTUAL={0x7f} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 623265007: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[14] Packet result        EXPECTED={all TX checks pass} ACTUAL={1 check(s) failed} RESULT=FAIL
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 634939575: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[15] Speed                EXPECTED={FS} ACTUAL={FS} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 634939575: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[15] Transition timing    EXPECTED={integer*N x 83.333 ns; jitter +/-2 ns / paired +/-1 ns; rate +/-500 ppm} ACTUAL={edges=73 gap_range=83.360..250.080 ns max_grid_error=0.080 ns max_pair_error=0.133 ns avg_bit=83.360000 ns rate_error=320.0 ppm} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 634939575: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[15] EOP SE0 width        EXPECTED={160..175 ns} ACTUAL={SE0 width=166.720 ns (SE0 edge[71] to J edge[72])} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 634939575: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[15] Wire protocol        EXPECTED={valid SYNC + stuffed NRZI payload + valid EOP} ACTUAL={valid decoded USB packet} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 634939575: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[15] Payload length       EXPECTED={16 bytes} ACTUAL={16 bytes} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 634939575: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[15] Payload byte[0]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 634939575: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[15] Payload byte[1]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 634939575: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[15] Payload byte[2]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 634939575: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[15] Payload byte[3]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 634939575: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[15] Payload byte[4]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 634939575: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[15] Payload byte[5]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 634939575: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[15] Payload byte[6]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 634939575: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[15] Payload byte[7]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 634939575: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[15] Payload byte[8]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 634939575: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[15] Payload byte[9]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 634939575: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[15] Payload byte[10]     EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 634939575: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[15] Payload byte[11]     EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 634939575: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[15] Payload byte[12]     EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 634939575: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[15] Payload byte[13]     EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 634939575: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[15] Payload byte[14]     EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 634939575: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[15] Payload byte[15]     EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 634939575: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[15] Packet result        EXPECTED={all TX checks pass} ACTUAL={all checks passed} RESULT=PASS
+UVM_INFO ../tests/usb_phy_base_test.sv(789) @ 635150058: uvm_test_top [USB_TEST] Completed scenario PHY-02
+UVM_INFO /tools/cadence_march2021/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_objection.svh(1268) @ 635150058: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO ../env/usb_phy_coverage.sv(41) @ 635150058: uvm_test_top.envh.coverage [USB_COV] USB PHY functional coverage = 53.00%
+UVM_INFO ../env/usb_phy_scoreboard.sv(627) @ 635150058: uvm_test_top.envh.sb [USB_SB_REPORT] 
+================ USB PHY SCOREBOARD ================
+TX packets=16 bytes=274 errors=5
+RX packets=0 bytes=0 errors=0
+CHECKS: PASS=355 FAIL=10
+OVERALL RESULT=FAIL
+=====================================================
+UVM_ERROR ../env/usb_phy_scoreboard.sv(629) @ 635150058: uvm_test_top.envh.sb [USB_SB_REPORT] USB PHY scoreboard reported mismatches
+
+--- UVM Report catcher Summary ---
+
+
+Number of demoted UVM_FATAL reports  :    0
+Number of demoted UVM_ERROR reports  :    0
+Number of demoted UVM_WARNING reports:    0
+Number of caught UVM_FATAL reports   :    0
+Number of caught UVM_ERROR reports   :    0
+Number of caught UVM_WARNING reports :    0
+
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :  372
+UVM_WARNING :    0
+UVM_ERROR :    6
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TEST_DONE]     1
+[USB_COMPARE]   365
+[USB_COV]     1
+[USB_SB_REPORT]     2
+[USB_TEST]     2
+[USB_TX_SB]     5
+[UVMTOP]     1
+Simulation complete via $finish(1) at time 635150058 PS + 48
+/tools/cadence_march2021/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_root.svh:457     $finish;
+xcelium> exit
+xmsim: *N,COVCGN: Coverage configuration file command "set_covergroup -new_instance_reporting" can be specified to improve the scoping and naming of covergroup instances. It may be noted that subsequent merging of a coverage database saved with this command and a coverage database saved without this command is not allowed.
+xmsim: *W,CGDEFN: Default name "worklib.uvm_pkg::.cg_usb_phy" will be generated for covergroup instance "cg_usb_phy" as the name of the covergroup instance is not specified explicitly: ../env/usb_phy_coverage.sv, 6.
+
+coverage setup:
+  workdir  :  ./cov_work
+  dutinst  :  tb_top(tb_top)
+  scope    :  scope
+  testname :  test_sv1
+
+coverage files:
+  model(design data) :  ./cov_work/scope/icc_71bbe1a0_2cbe46bd.ucm
+  data               :  ./cov_work/scope/test_sv1/icc_71bbe1a0_2cbe46bd.ucd
+TOOL:	xrun(64)	20.09-s009: Exiting on Dec 03, 2026 at 12:32:09 IST  (total: 00:00:04)

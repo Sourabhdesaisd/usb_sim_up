@@ -49,6 +49,7 @@ def main() -> int:
         log = HERE / f"{test_id}_{test_name}.log"
         command = [
             "xrun", "-64bit", "-uvm", "-sv", "-access", "+rwc",
+            "-coverage", "all", "-timescale", "1ns/1ps",
             "-f", "filelist.f", "-top", "tb_top",
             f"+UVM_TESTNAME={test_name}", f"-svseed", str(seed),
             f"+USB_RANDOM_PKTS={args.random_packets}", "-l", str(log),

@@ -97,7 +97,6 @@ class usb_sie_monitor extends uvm_component;
           if (vif.cb_mon.rx_stuff_err)    rx_build.stuff_error = 1'b1;
           if (vif.cb_mon.rx_align_err)    rx_build.align_error = 1'b1;
           if (vif.cb_mon.rx_line_err)     rx_build.line_error = 1'b1;
-          if (vif.cb_mon.rx_sync_err)     rx_build.align_error = 1'b1;
           if (vif.cb_mon.rx_eb_overflow)  rx_build.overflow = 1'b1;
           rx_build.bus_reset |= vif.cb_mon.rx_bus_reset;
           if (vif.cb_mon.sie_clk_en && vif.cb_mon.RxValid) begin

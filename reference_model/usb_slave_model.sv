@@ -94,7 +94,6 @@ class usb_slave_model extends uvm_component;
     if (bit_period_ns <= 0.0)
       `uvm_fatal("USB_BFM","Invalid peer bit period after frequency-offset calculation")
 
-    phy_vif.analog_enable_req = 1'b1;
     begin
       usb_coverage_item cov;
       cov = usb_coverage_item::type_id::create("peer_coverage");

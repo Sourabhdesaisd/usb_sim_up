@@ -19,11 +19,8 @@ interface usb_phy_if #(
   logic dp, dm, tx_valid;
 
   logic analog_d_plus, analog_d_minus;
-  logic analog_enable;
-  logic analog_enable_req;
   logic [1:0] effective_speed; // verification-only observation of phy_top speed decode
   logic loopback_enable;
-  logic analog_serial;
   logic recovered_bit_clk;
   logic tx_bit_tick; // hierarchical verification tap used for TX rate measurement
 
@@ -45,7 +42,7 @@ interface usb_phy_if #(
     input rst_n, usb_speed, sie_clk_en;
     input sof_packet, sie_data, sie_valid, sie_sop, sie_eop, sie_ready;
     input dp, dm, tx_valid, tx_bit_tick;
-    input analog_d_plus, analog_d_minus, analog_enable, analog_serial, loopback_enable;
+    input analog_d_plus, analog_d_minus, loopback_enable;
     input DataOut, RxValid, RxActive, RxError, LineState;
     input rx_sop, rx_eop;
     input rx_stuff_err, rx_align_err, rx_line_err, rx_sync_err;

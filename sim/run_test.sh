@@ -10,7 +10,7 @@ if ! command -v xrun >/dev/null 2>&1; then
   exit 127
 fi
 
-xrun -64bit -uvm -sv -access +rwc \
+xrun -64bit -uvm -sv -access +rwc -coverage all -timescale 1ns/1ps \
   -f filelist.f -top tb_top \
   +UVM_TESTNAME="${TEST_NAME}" \
   -svseed "${SEED}" \

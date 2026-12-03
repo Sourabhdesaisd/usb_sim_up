@@ -97,10 +97,23 @@ class usb_phy_scoreboard extends uvm_scoreboard;
     int expected_cycles;
     realtime expected_period_ns;
     realtime tolerance_ns;
+    realtime pair_tolerance_ns;
     realtime measured_min_ns;
     realtime measured_max_ns;
     realtime measured_ns;
+    realtime max_abs_error_ns;
+    realtime max_pair_error_ns;
+    realtime total_actual_ns;
+    realtime average_period_ns;
+    realtime rate_error_ppm;
+    int total_expected_bits;
     int bad_interval;
+    int eop_se0_start_idx;
+    int eop_j_idx;
+    realtime eop_width_ns;
+    realtime eop_min_ns;
+    realtime eop_max_ns;
+    bit eop_width_ok;
     while (exp_tx_q.size() && act_tx_q.size()) begin
       exp = exp_tx_q.pop_front();
       act = act_tx_q.pop_front();
@@ -117,41 +130,165 @@ class usb_phy_scoreboard extends uvm_scoreboard;
         `uvm_error("USB_TX_SB",$sformatf("TX speed mismatch: accepted SIE speed=%s captured wire speed=%s",exp.speed.name(),act.speed.name()))
       end
 
-      // Check all captured symbol intervals and report min/max actual period.
+      // Measure actual pad transitions asynchronously. The nominal symbol
+      // sampler is used only to reconstruct the serial bitstream; it is NOT
+      // used as a self-referential timing measurement.
       expected_cycles = usb_bit_cycles(act.speed,480_000_000);
       expected_period_ns = expected_cycles * (1.0e9/480_000_000.0);
-      tolerance_ns = 0.5 * (1.0e9/480_000_000.0);
+      case (act.speed)
+        LS: begin
+          tolerance_ns = 25.0; // USB 2.0 7.1.13.1.1 consecutive-transition jitter
+          pair_tolerance_ns = 10.0;
+        end
+        FS: begin
+          tolerance_ns = 2.0;
+          pair_tolerance_ns = 1.0;
+        end
+        default: begin
+          tolerance_ns = 0.001; // digital edge-grid check only; HS eye is analog
+          pair_tolerance_ns = 0.001;
+        end
+      endcase
       measured_min_ns = 1.0e30;
       measured_max_ns = 0.0;
       timing_ok = 1'b1;
       bad_interval = -1;
-      if (act.symbol_times.size() < 2) begin
+      max_abs_error_ns = 0.0;
+      max_pair_error_ns = 0.0;
+      total_actual_ns = 0.0;
+      total_expected_bits = 0;
+      average_period_ns = 0.0;
+      rate_error_ppm = 0.0;
+
+      if ((act.line_edge_times.size() < 2) ||
+          (act.line_edge_states.size() != act.line_edge_times.size())) begin
         timing_ok = 1'b0;
       end else begin
-        for (int t=1; t<act.symbol_times.size(); t++) begin
-          measured_ns = act.symbol_times[t] - act.symbol_times[t-1];
+        for (int t=1; t<act.line_edge_times.size(); t++) begin
+          int gap_bits;
+          realtime expected_gap_ns;
+          realtime residual_ns;
+          measured_ns = act.line_edge_times[t] - act.line_edge_times[t-1];
           if (measured_ns < measured_min_ns) measured_min_ns = measured_ns;
           if (measured_ns > measured_max_ns) measured_max_ns = measured_ns;
-          if ((measured_ns < expected_period_ns-tolerance_ns) ||
-              (measured_ns > expected_period_ns+tolerance_ns)) begin
+          gap_bits = $rtoi((measured_ns / expected_period_ns) + 0.5);
+          if (gap_bits < 1) gap_bits = 1;
+          expected_gap_ns = gap_bits * expected_period_ns;
+          residual_ns = measured_ns - expected_gap_ns;
+          if (residual_ns < 0.0) residual_ns = -residual_ns;
+          if (residual_ns > max_abs_error_ns) max_abs_error_ns = residual_ns;
+          total_actual_ns += measured_ns;
+          total_expected_bits += gap_bits;
+          if (residual_ns > tolerance_ns) begin
             timing_ok = 1'b0;
             if (bad_interval < 0) bad_interval = t;
           end
+
+          // USB paired-transition jitter: compare two successive same-polarity
+          // JK transitions (J-K-J-K or K-J-K-J). EOP/SE0 transitions are
+          // intentionally excluded by requiring all four states to be J/K.
+          if ((act.speed != HS) && (t >= 3)) begin
+            logic [1:0] j_state;
+            logic [1:0] k_state;
+            realtime pair_delta_ns;
+            realtime pair_expected_ns;
+            realtime pair_residual_ns;
+            int pair_bits;
+            j_state = usb_j_state(act.speed);
+            k_state = usb_k_state(act.speed);
+            if (((act.line_edge_states[t-3] == j_state) &&
+                 (act.line_edge_states[t-2] == k_state) &&
+                 (act.line_edge_states[t-1] == j_state) &&
+                 (act.line_edge_states[t]   == k_state)) ||
+                ((act.line_edge_states[t-3] == k_state) &&
+                 (act.line_edge_states[t-2] == j_state) &&
+                 (act.line_edge_states[t-1] == k_state) &&
+                 (act.line_edge_states[t]   == j_state))) begin
+              pair_delta_ns = act.line_edge_times[t] - act.line_edge_times[t-2];
+              pair_bits = $rtoi((pair_delta_ns / expected_period_ns) + 0.5);
+              if (pair_bits < 1) pair_bits = 1;
+              pair_expected_ns = pair_bits * expected_period_ns;
+              pair_residual_ns = pair_delta_ns - pair_expected_ns;
+              if (pair_residual_ns < 0.0) pair_residual_ns = -pair_residual_ns;
+              if (pair_residual_ns > max_pair_error_ns)
+                max_pair_error_ns = pair_residual_ns;
+              if (pair_residual_ns > pair_tolerance_ns) begin
+                timing_ok = 1'b0;
+                if (bad_interval < 0) bad_interval = t;
+              end
+            end
+          end
+        end
+        if (total_expected_bits > 0) begin
+          average_period_ns = total_actual_ns / total_expected_bits;
+          rate_error_ppm = ((average_period_ns - expected_period_ns) /
+                            expected_period_ns) * 1.0e6;
+          // This PHY supports HS and is therefore treated as a high-speed-
+          // capable function: USB 2.0 7.1.11 requires +/-500 ppm when it
+          // transmits at any supported speed.
+          if ((rate_error_ppm < -500.0) || (rate_error_ppm > 500.0))
+            timing_ok = 1'b0;
+        end else begin
+          timing_ok = 1'b0;
         end
       end
-      expected_text = $sformatf("%0.3f ns +/- %0.3f ns (%0d clocks)",
-                                expected_period_ns,tolerance_ns,expected_cycles);
-      if (act.symbol_times.size() >= 2)
-        actual_text = $sformatf("range=%0.3f..%0.3f ns, intervals=%0d%s",
-                                measured_min_ns,measured_max_ns,
-                                act.symbol_times.size()-1,
+
+      case (act.speed)
+        LS: expected_text = $sformatf("integer*N x %0.3f ns; jitter +/-25 ns / paired +/-10 ns; rate +/-500 ppm",expected_period_ns);
+        FS: expected_text = $sformatf("integer*N x %0.3f ns; jitter +/-2 ns / paired +/-1 ns; rate +/-500 ppm",expected_period_ns);
+        default: expected_text = $sformatf("480-MHz edge grid (%0.3f ns/bit); rate +/-500 ppm; analog eye not modeled",expected_period_ns);
+      endcase
+      if (act.line_edge_times.size() >= 2)
+        actual_text = $sformatf("edges=%0d gap_range=%0.3f..%0.3f ns max_grid_error=%0.3f ns max_pair_error=%0.3f ns avg_bit=%0.6f ns rate_error=%0.1f ppm%s",
+                                act.line_edge_times.size(),measured_min_ns,measured_max_ns,
+                                max_abs_error_ns,max_pair_error_ns,average_period_ns,rate_error_ppm,
                                 timing_ok ? "" : $sformatf(", first_bad_interval=%0d",bad_interval));
       else
-        actual_text = $sformatf("insufficient timestamps=%0d",act.symbol_times.size());
-      log_compare("TX",packet_id,"Symbol bit-time",expected_text,actual_text,timing_ok);
+        actual_text = $sformatf("insufficient actual D+/D- transitions=%0d",act.line_edge_times.size());
+      log_compare("TX",packet_id,"Transition timing",expected_text,actual_text,timing_ok);
       if (!timing_ok) begin
         tx_errors++;
-        `uvm_error("USB_TX_SB",$sformatf("TX symbol timing failed: expected %s actual %s",expected_text,actual_text))
+        `uvm_error("USB_TX_SB",$sformatf("TX actual pad-transition timing failed: expected %s actual %s",expected_text,actual_text))
+      end
+
+      // Check the actual FS/LS SE0 EOP width from the asynchronous D+/D- edge
+      // timestamps. USB 2.0 7.1.13.2.1 specifies 160..175 ns for FS and
+      // 1.25..1.50 us for LS at the transmitter. This is a digital pin-level
+      // timing check; it does not model analog crossover/rise/fall behavior.
+      if (act.speed != HS) begin
+        eop_se0_start_idx = -1;
+        eop_j_idx = -1;
+        eop_width_ns = 0.0;
+        eop_min_ns = (act.speed == FS) ? 160.0 : 1250.0;
+        eop_max_ns = (act.speed == FS) ? 175.0 : 1500.0;
+        eop_width_ok = 1'b0;
+        for (int t=1; t<act.line_edge_states.size(); t++) begin
+          if ((eop_se0_start_idx < 0) && (act.line_edge_states[t] == 2'b00))
+            eop_se0_start_idx = t;
+          else if ((eop_se0_start_idx >= 0) &&
+                   (act.line_edge_states[t] == usb_j_state(act.speed))) begin
+            eop_j_idx = t;
+            break;
+          end
+        end
+        if ((eop_se0_start_idx >= 0) && (eop_j_idx > eop_se0_start_idx) &&
+            (act.line_edge_times.size() == act.line_edge_states.size())) begin
+          eop_width_ns = act.line_edge_times[eop_j_idx] -
+                         act.line_edge_times[eop_se0_start_idx];
+          eop_width_ok = (eop_width_ns >= eop_min_ns) &&
+                         (eop_width_ns <= eop_max_ns);
+          actual_text = $sformatf("SE0 width=%0.3f ns (SE0 edge[%0d] to J edge[%0d])",
+                                  eop_width_ns,eop_se0_start_idx,eop_j_idx);
+        end else begin
+          actual_text = $sformatf("SE0-to-J EOP edge pair missing (SE0 index=%0d J index=%0d)",
+                                  eop_se0_start_idx,eop_j_idx);
+        end
+        expected_text = $sformatf("%0.0f..%0.0f ns",eop_min_ns,eop_max_ns);
+        log_compare("TX",packet_id,"EOP SE0 width",expected_text,actual_text,eop_width_ok);
+        if (!eop_width_ok) begin
+          tx_errors++;
+          `uvm_error("USB_TX_SB",$sformatf("TX EOP SE0 width outside USB 2.0 range: expected=%s actual=%s",expected_text,actual_text))
+        end
       end
 
       // Protocol decode result (SYNC, NRZI, bit stuffing, payload alignment and EOP).
@@ -212,10 +349,6 @@ class usb_phy_scoreboard extends uvm_scoreboard;
     int run_count;
     int hs_eop_length;
     int hs_eop_actual_length;
-    int expected_bit_cycles;
-    realtime expected_bit_period_ns;
-    realtime measured_bit_period_ns;
-    realtime bit_period_tolerance_ns;
     logic [1:0] prev_line;
     logic [1:0] sym;
     logic [1:0] exp_line;
@@ -236,23 +369,6 @@ class usb_phy_scoreboard extends uvm_scoreboard;
       protocol_error = 1'b1;
       reason = "wire monitor symbol/timestamp queue size mismatch";
       return;
-    end
-
-    // Measure every captured symbol interval on the actual D+/D- TX waveform.
-    // The delivered top is parameterized at 480 MHz; one symbol must occupy
-    // exactly 320/40/1 reference clocks for LS/FS/HS respectively.
-    expected_bit_cycles = usb_bit_cycles(pkt.speed,480_000_000);
-    expected_bit_period_ns = expected_bit_cycles * (1.0e9/480_000_000.0);
-    bit_period_tolerance_ns = 0.5 * (1.0e9/480_000_000.0);
-    for (int t=1; t<pkt.symbol_times.size(); t++) begin
-      measured_bit_period_ns = pkt.symbol_times[t] - pkt.symbol_times[t-1];
-      if ((measured_bit_period_ns < expected_bit_period_ns-bit_period_tolerance_ns) ||
-          (measured_bit_period_ns > expected_bit_period_ns+bit_period_tolerance_ns)) begin
-        protocol_error = 1'b1;
-        reason = $sformatf("TX symbol interval[%0d] measured=%0.3f ns expected=%0.3f ns (%0d clocks)",
-                           t,measured_bit_period_ns,expected_bit_period_ns,expected_bit_cycles);
-        return;
-      end
     end
 
     // Check the nominal source SYNC independently from the data decoder.
@@ -430,9 +546,10 @@ class usb_phy_scoreboard extends uvm_scoreboard;
       log_compare("RX",packet_id,"Stuff error","0",act.stuff_error ? "1" : "0",!act.stuff_error);
       log_compare("RX",packet_id,"Align error","0",act.align_error ? "1" : "0",!act.align_error);
       log_compare("RX",packet_id,"Line error","0",act.line_error ? "1" : "0",!act.line_error);
-      if (act.stuff_error || act.align_error || act.line_error) begin
+      log_compare("RX",packet_id,"Bus reset","0",act.bus_reset ? "1" : "0",!act.bus_reset);
+      if (act.stuff_error || act.align_error || act.line_error || act.bus_reset) begin
         rx_errors++;
-        `uvm_error("USB_RX_SB","Unexpected stuff/alignment/line error flag on a legal peer packet")
+        `uvm_error("USB_RX_SB","Unexpected RX stuff/alignment/line/bus-reset status on a legal peer packet")
       end
 
       if (exp.data.size() == 0) begin

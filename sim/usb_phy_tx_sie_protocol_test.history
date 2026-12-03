@@ -1,0 +1,4 @@
+s1(03Dec2026:11:47:42):  xrun -64bit -uvm -sv -access +rwc -coverage all -timescale 1ns/1ps -f filelist.f -top tb_top +UVM_TESTNAME=usb_phy_full_path_speed_test -svseed 1 +USB_RANDOM_PKTS=500 -l usb_phy_full_path_speed_test.log 
+s2(03Dec2026:12:30:37):  xrun -64bit -uvm -sv -access +rwc -coverage all -timescale 1ns/1ps -f filelist.f -top tb_top +UVM_TESTNAME=usb_phy_tx_sie_protocol_test -svseed 1 +USB_RANDOM_PKTS=500 -l usb_phy_tx_sie_protocol_test.log 
+s3(03Dec2026:12:31:45):  xrun -64bit -uvm -sv -access +rwc -coverage all -timescale 1ns/1ps -f filelist.f -top tb_top +UVM_TESTNAME=usb_phy_tx_sie_protocol_test -svseed 1 +USB_RANDOM_PKTS=500 -l usb_phy_tx_sie_protocol_test.log 
+s4(03Dec2026:12:32:06):  xrun -64bit -uvm -sv -access +rwc -coverage all -timescale 1ns/1ps -f filelist.f -top tb_top +UVM_TESTNAME=usb_phy_tx_sie_protocol_test -svseed 1 +USB_RANDOM_PKTS=500 -l usb_phy_tx_sie_protocol_test.log 

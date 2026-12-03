@@ -13,8 +13,13 @@ module tb_top;
   logic clk = 1'b0;
   logic sie_clk_unused;
   logic raw_sie_clk_en;
+  logic rx_bus_route_enable;
+  logic idle_dp;
+  logic idle_dm;
 
-  always #1.041666667 clk = ~clk; // 480 MHz clock, 2.083333 ns period
+  // 480 MHz PHY clock. The filelist/run scripts also set Xcelium's global
+  // precision to 1 ps so the fractional half-period is not rounded to 1 ns.
+  always #1.041666667 clk = ~clk;
 
   usb_phy_if #(.WIDTH(WIDTH)) phy_if(clk);
   usb_bus_if bus_if(clk);
@@ -26,28 +31,36 @@ module tb_top;
     .sie_clk_en (raw_sie_clk_en)
   );
 
-  // The SIE enable is gated only by verification stimulus for clock-enable
-  // and elastic-buffer backpressure tests. Normal operation keeps the gate high.
+  // SIE clock enable is gated only for verification scenarios that test
+  // elastic-buffer backpressure. Normal traffic keeps the gate enabled.
   assign phy_if.sie_clk_en = raw_sie_clk_en & phy_if.sie_clk_gate;
 
-  // Two-driver differential bus: DUT TX or external USB peer BFM.
-  assign bus_if.rst_n       = phy_if.rst_n;
-  assign bus_if.usb_speed   = phy_if.usb_speed;
-  assign bus_if.phy_dp      = phy_if.dp;
-  assign bus_if.phy_dm      = phy_if.dm;
-  assign bus_if.phy_tx_valid= phy_if.tx_valid;
+  // Resolved two-driver USB bus: DUT TX or external peer BFM.
+  assign bus_if.rst_n        = phy_if.rst_n;
+  assign bus_if.usb_speed    = phy_if.usb_speed;
+  assign bus_if.phy_dp       = phy_if.dp;
+  assign bus_if.phy_dm       = phy_if.dm;
+  assign bus_if.phy_tx_valid = phy_if.tx_valid;
 
-  // External USB bus to the DUT receiver/CDR. The serial input selects DM for
-  // LS and DP for FS/HS; this matches the speed-dependent active data wire.
-  assign phy_if.analog_d_plus  = bus_if.bus_dp;
-  assign phy_if.analog_d_minus = bus_if.bus_dm;
-  assign phy_if.analog_serial  = (phy_if.usb_speed == LS) ? bus_if.bus_dm : bus_if.bus_dp;
+  // PHY Rev 3.0 CDR has only analog_d_plus / analog_d_minus inputs.
+  // Route the actual bus into RX when the external peer is driving, or when
+  // PHY-14 explicitly enables TX-to-RX loopback. For TX-only tests, hold the
+  // CDR input at the selected speed's idle level to avoid self-reception.
+  assign rx_bus_route_enable = (bus_if.device_oe === 1'b1) ||
+                               (phy_if.loopback_enable === 1'b1);
+  always_comb begin
+    case (phy_if.usb_speed)
+      LS: begin idle_dp = 1'b0; idle_dm = 1'b1; end // LS J
+      FS: begin idle_dp = 1'b1; idle_dm = 1'b0; end // FS J
+      HS: begin idle_dp = 1'b0; idle_dm = 1'b0; end // HS idle / SE0
+      default: begin idle_dp = 1'b1; idle_dm = 1'b0; end
+    endcase
+  end
+  assign phy_if.analog_d_plus  = rx_bus_route_enable ? bus_if.bus_dp : idle_dp;
+  assign phy_if.analog_d_minus = rx_bus_route_enable ? bus_if.bus_dm : idle_dm;
 
-  // Do not feed the DUT's own local TX waveform back into its receiver.
-  // The peer bus remains available during RX-only stimulus.
-  assign phy_if.analog_enable = phy_if.analog_enable_req &
-                                (phy_if.loopback_enable | ~phy_if.tx_valid);
-
+  // Updated RTL interface: analog_enable and analog_serial are not ports in
+  // PHY Rev 3.0 / CDR v8. Do not connect the obsolete legacy ports.
   phy_top #(
     .WIDTH(WIDTH),
     .CLK_HZ(CLK_HZ),
@@ -75,13 +88,11 @@ module tb_top;
     .tx_valid         (phy_if.tx_valid),
     .analog_d_plus    (phy_if.analog_d_plus),
     .analog_d_minus   (phy_if.analog_d_minus),
-    .analog_enable    (phy_if.analog_enable),
-    .analog_serial    (phy_if.analog_serial),
     .sof_packet       (phy_if.sof_packet),
     .sie_data         (phy_if.sie_data),
     .sie_valid        (phy_if.sie_valid),
     .sie_sop          (phy_if.sie_sop),
-    .sie_eop          (phy_if.sie_eop),
+    .sie_eop           (phy_if.sie_eop),
     .sie_ready        (phy_if.sie_ready),
     .DataOut          (phy_if.DataOut),
     .RxValid          (phy_if.RxValid),
@@ -97,12 +108,12 @@ module tb_top;
     .rx_bus_reset     (phy_if.rx_bus_reset)
   );
 
-  // White-box observations are limited to signals that are internal by the
-  // supplied RTL architecture and required by PHY-05/12/13/28/29 coverage.
-  assign phy_if.effective_speed  = dut.speed;
-  assign phy_if.rx_eb_overflow   = dut.rx_eb_overflow;
-  assign phy_if.tx_bit_tick      = dut.dut_tx.bit_tick;
-  assign phy_if.recovered_bit_clk= dut.recovered_bit_clk;
+  // Verification-only hierarchical observations. The updated top contains
+  // these exact net names; the DUT interface itself is left unchanged.
+  assign phy_if.effective_speed   = dut.speed;
+  assign phy_if.rx_eb_overflow    = dut.rx_eb_overflow;
+  assign phy_if.tx_bit_tick       = dut.dut_tx.bit_tick;
+  assign phy_if.recovered_bit_clk = dut.recovered_bit_clk;
 
   usb_phy_sva #(.WIDTH(WIDTH)) u_usb_phy_sva (
     .clk          (clk),
@@ -117,26 +128,34 @@ module tb_top;
     .dp           (phy_if.dp),
     .dm           (phy_if.dm),
     .tx_valid     (phy_if.tx_valid),
+    .DataOut      (phy_if.DataOut),
     .RxValid      (phy_if.RxValid),
     .RxActive     (phy_if.RxActive),
+    .RxError      (phy_if.RxError),
+    .LineState    (phy_if.LineState),
     .rx_sop       (phy_if.rx_sop),
-    .rx_eop       (phy_if.rx_eop)
+    .rx_eop       (phy_if.rx_eop),
+    .rx_stuff_err (phy_if.rx_stuff_err),
+    .rx_align_err (phy_if.rx_align_err),
+    .rx_line_err  (phy_if.rx_line_err),
+    .rx_sync_err  (phy_if.rx_sync_err),
+    .rx_bus_reset (phy_if.rx_bus_reset),
+    .rx_eb_overflow(phy_if.rx_eb_overflow)
   );
 
   initial begin
-    phy_if.rst_n             = 1'b0;
-    phy_if.usb_speed         = FS;
-    phy_if.sie_clk_gate      = 1'b1;
-    phy_if.sof_packet        = 1'b0;
-    phy_if.sie_data          = '0;
-    phy_if.sie_valid         = 1'b0;
-    phy_if.sie_sop           = 1'b0;
-    phy_if.sie_eop           = 1'b0;
-    phy_if.analog_enable_req = 1'b1;
-    phy_if.loopback_enable   = 1'b0;
-    bus_if.device_dp         = 1'b0;
-    bus_if.device_dm         = 1'b0;
-    bus_if.device_oe         = 1'b0;
+    phy_if.rst_n           = 1'b0;
+    phy_if.usb_speed       = FS;
+    phy_if.sie_clk_gate    = 1'b1;
+    phy_if.sof_packet      = 1'b0;
+    phy_if.sie_data        = '0;
+    phy_if.sie_valid       = 1'b0;
+    phy_if.sie_sop         = 1'b0;
+    phy_if.sie_eop         = 1'b0;
+    phy_if.loopback_enable = 1'b0;
+    bus_if.device_dp       = 1'b0;
+    bus_if.device_dm       = 1'b0;
+    bus_if.device_oe       = 1'b0;
     repeat (12) @(posedge clk);
     @(negedge clk);
     phy_if.rst_n = 1'b1;
@@ -149,12 +168,8 @@ module tb_top;
     run_test();
   end
 
-  initial begin 
+  initial begin
     $shm_open("wave.shm");
     $shm_probe("ACTMF");
-
   end
-
-  
 endmodule
-

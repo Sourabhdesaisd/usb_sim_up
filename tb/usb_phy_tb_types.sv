@@ -121,7 +121,12 @@ class usb_wire_packet extends uvm_object;
   `uvm_object_utils(usb_wire_packet)
   speed_t speed = FS;
   logic [1:0] symbols[$];
+  // symbol_times are ideal-bit sample timestamps used to reconstruct symbols.
+  // line_edge_times are captured asynchronously from real D+/D- transitions
+  // and are the independent timing/jitter measurement source.
   realtime symbol_times[$];
+  realtime line_edge_times[$];
+  logic [1:0] line_edge_states[$];
   realtime start_time;
   realtime end_time;
   function new(string name="usb_wire_packet"); super.new(name); endfunction

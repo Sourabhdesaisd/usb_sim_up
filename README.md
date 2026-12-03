@@ -1,231 +1,166 @@
 # USB 2.0 PHY UVM Verification Environment
 
-## 1. Purpose
+This project verifies the USB 2.0 digital PHY at Low Speed (1.5 Mb/s), Full Speed (12 Mb/s) and High Speed (480 Mb/s). The UVM structure follows the uploaded UART testbench organization and uses an independent USB peer BFM, a wire-level reference decoder, a scoreboard, functional coverage and assertions.
 
-This project is a UVM verification environment for the supplied USB 2.0 digital PHY RTL. Its organization intentionally follows the uploaded UART verification project:
+## 1. Important update in this project
 
-- a protocol-side active agent (`usb_sie_agent`), comparable to the UART APB-side stimulus path;
-- a line-side agent (`usb_bus_agent`) containing an external USB peer/slave BFM and a passive wire monitor, comparable to the UART serial agent/slave model;
-- an environment that connects monitor analysis ports to a scoreboard and functional coverage;
-- a package that includes reusable UVM components, sequences and individual tests;
-- a top-level testbench module that instantiates the DUT, interfaces and UVM configuration;
-- one independently selectable UVM test class/file for each test ID present in the supplied testplan.
+The project now uses the updated hierarchical RTL from `rtl_updated.zip` and the Rev 3.0 / CDR v8 interface.
 
-The supplied updated RTL files are copied into `rtl/` so this environment is self-contained. The UVM implementation does not edit the functional RTL.
+**Compile the RTL using `sim/filelist.f` only.** The full RTL archive retains older flat files under `rtl/*.sv` as well as the updated source tree under `rtl/phy_top/`, `rtl/phy_tx/` and `rtl/phy_rx/`. These source trees contain duplicate module names. Do not compile all `rtl/**/*.sv` files using a wildcard.
 
-## 2. Directory structure
+The corrected filelist selects the new implementation with:
+
+- `usb_cdr_top` in `rtl/phy_top/top_ls_fs_hs.sv`
+- `usb_fs_ls_cdr_core` in `rtl/phy_rx/ls_fs_top.sv`
+- `usb_hs_cdr` in `rtl/phy_rx/hs.sv`
+- Updated `phy_top` in `rtl/phy_top/phy_top.sv`
+
+The new top-level CDR interface has only `analog_d_plus` and `analog_d_minus`; the obsolete `analog_enable` and `analog_serial` connections have been removed from the testbench top.
+
+## 2. Project structure
 
 ```text
-usb_phy_verification/
-├── rtl/                         # Updated RTL archive (verification copy)
-├── interface/
-│   ├── usb_phy_if.sv             # SIE, TX, RX and debug observation interface
-│   └── usb_bus_if.sv             # Resolved USB D+/D- bus and external peer driver
+usb_sim_up-main/
+├── rtl/
+│   ├── phy_top/       # package, CDR mux, TX/RX integration, PHY top
+│   ├── phy_tx/        # TX bit enable, PISO, stuffer, NRZI, EOP, line mux
+│   ├── phy_rx/        # RX datapath and LS/FS + HS CDR submodules
+│   └── ...            # original RTL archive files; not all are in filelist.f
+├── interface/        # UVM PHY interface and resolved USB bus interface
 ├── agents/
-│   ├── sie_agent/                # SIE transaction, driver, monitor, sequencer, agent
-│   └── usb_bus_agent/             # USB wire monitor and bus agent
-├── reference_model/
-│   └── usb_slave_model.sv        # Independent external USB peer BFM
-├── sequences/
-│   └── usb_sie_packet_sequence.sv
-├── env/
-│   ├── usb_phy_env.sv
-│   ├── usb_phy_scoreboard.sv
-│   └── usb_phy_coverage.sv
-├── assertions/
-│   └── usb_phy_sva.sv
-├── tests/
-│   ├── usb_phy_base_test.sv       # Shared scenario helpers
-│   └── usb_phy_*_test.sv          # One file/class per plan testcase
-├── docs/
-│   ├── USB_2_0_Digital_PHY_Testplan.xlsx
-│   ├── USB_2_0_Specification_Revision_2.0.pdf
-│   ├── USB_2_0_CDR_Micro-Architecture_v8.docx
-│   └── USB_2_0_PHY_Final_Micro-Architecture_Specification_rev3.docx
-├── tb/
-│   ├── usb_phy_tb_types.sv
-│   └── usb_phy_tb_pkg.sv
-├── top/
-│   └── tb_top.sv
-└── sim/
-    ├── filelist.f
-    ├── tests.f
-    ├── Makefile
-    ├── run_test.sh
-    └── run_regression.py
+│   ├── sie_agent/     # SIE driver, monitor, sequencer and agent
+│   └── usb_bus_agent/ # USB bus monitor and peer BFM agent
+├── reference_model/  # Independent USB slave model
+├── sequences/        # Reusable SIE packet sequences
+├── env/              # Environment, scoreboard and coverage
+├── assertions/       # SVA checks
+├── tests/            # One separately registered test file per testplan ID
+├── tb/               # UVM package and transaction types
+├── top/              # tb_top and testbench-only bus routing
+├── docs/             # USB spec, testplan and micro-architecture documents
+└── sim/              # Xcelium filelist, Makefile and regression scripts
 ```
 
-## 3. UVM architecture and data flow
+## 3. Testbench architecture
 
-### SIE TX path
+### SIE agent
 
-1. A testcase creates `usb_sie_packet_sequence` and sends a byte queue to `usb_sie_sequencer`.
-2. `usb_sie_driver` drives `sie_data`, `sie_valid`, `sie_sop`, `sie_eop` and speed through `usb_phy_if.cb_drv`.
-3. The driver holds each beat until `sie_clk_en && sie_ready` is observed.
-4. `usb_sie_monitor` reconstructs the accepted packet from `sie_valid && sie_ready && sie_clk_en` and sends it to the scoreboard as expected TX data.
-5. `usb_bus_monitor` samples the actual D+/D- differential symbols while `tx_valid` is asserted.
-6. The scoreboard independently checks SYNC, NRZI decoding, bit unstuffing, EOP and the reconstructed byte stream.
+Drives byte-wide `sie_data`, `sie_valid`, `sie_sop` and `sie_eop` according to the Rev 3.0 handshake. The monitor independently records accepted SIE bytes and creates expected TX packets. In loopback mode it also creates expected RX packets from the accepted TX transaction.
 
-### External peer RX path
+### USB bus agent / slave BFM
 
-1. A testcase creates `usb_peer_packet` and calls the external peer BFM through `usb_bus_agent.slave_model`.
-2. `usb_slave_model` independently generates the speed-specific SYNC, NRZI symbols, bit stuffing, payload and EOP or requested fault.
-3. It drives `usb_bus_if.device_dp/device_dm/device_oe`; the interface resolves the external peer and DUT TX onto tri-state bus nets.
-4. `tb_top.sv` connects the resolved bus to `analog_d_plus`, `analog_d_minus` and, for the legacy CDR RTL in the supplied RTL archive, the speed-selected `analog_serial` input.
-5. `usb_sie_monitor` observes `DataOut`, `RxValid`, `RxActive`, SOP/EOP and status flags.
-6. The scoreboard compares received bytes, ordering, packet markers and error status against the independent peer expectation.
+The peer BFM drives the resolved D+/D- bus for RX tests. It independently generates USB SYNC, NRZI data, bit stuffing, EOP and protocol faults. It does not call or instantiate DUT encoder/decoder logic.
 
-### Integrated TX-to-RX loopback
+### CDR and PHY loopback routing
 
-`phy_if.loopback_enable` controls a verification-only loopback mode. When enabled, the resolved D+/D- bus (driven by DUT TX) is presented to the CDR/RX path while TX is active. The SIE monitor creates an expected RX packet from the independently observed accepted SIE transaction; the scoreboard compares the actual RX bytes against it. PHY-14 uses this mode at LS, FS and HS. This is a testbench connection/control only; no functional DUT RTL is edited.
+The testbench resolves the DUT and peer drivers on `usb_bus_if`. The `analog_d_plus` and `analog_d_minus` inputs are connected to that bus when the peer drives or when PHY-14 enables loopback. During TX-only tests, they are held at the speed-specific idle state so TX traffic is not unintentionally echoed into RX.
 
-### Scoreboard / coverage
+### Scoreboard
 
-The scoreboard has separate expected/actual queues for TX and RX. TX is checked from wire-level symbols, not internal encoder outputs. RX is checked at the SIE output. The coverage component samples speed, direction, packet length and fault/error dimensions. SVA checks SIE hold behavior, TX line validity, TX SE1 avoidance, RX marker qualification and speed stability during TX.
+The scoreboard compares:
 
-## 4. Interfaces and timing assumptions
+- SIE-accepted TX bytes against an independent decode of the captured D+/D- waveform.
+- Peer expected RX bytes against the DUT SIE RX observations.
+- Payload length, each byte, packet markers and RX status flags.
+- Actual D+/D- transition timing using asynchronous line-change timestamps.
 
-- The reference clock is 480 MHz (`CLK_HZ=480_000_000`), with a nominal period of 2.083333 ns.
-- The SIE clock enable is generated by the copied `usb_sie_clk_gen` with `DIV=8` (60 MHz equivalent). The testbench can gate this enable through `phy_if.sie_clk_gate` for stall/elastic-buffer scenarios.
-- Nominal clocks per USB bit at 480 MHz are LS=320, FS=40 and HS=1.
-- Differential symbols are J/K/SE0/SE1 represented as `{D+,D-}`. The BFM and monitor use the speed-specific J/K mapping from the USB PHY signaling model.
-- The current RTL archive has legacy `analog_serial` and `analog_enable` inputs. The Rev 3.0 top-level micro-architecture explicitly removes both; this testbench retains them only to elaborate against the supplied RTL without modifying it.
-- `analog_serial` selects DM for LS and DP for FS/HS in the current RTL adapter. Verify this mapping with the actual analog-front-end contract before sign-off.
-- `analog_enable` is driven by a testbench policy to avoid feeding local TX back into RX during TX-only tests. CDR v8 does not define an enable port; this compatibility control is not treated as a v8 feature.
-- `rx_eb_overflow`, `tx_bit_tick` and `recovered_bit_clk` are observed hierarchically because the supplied top does not expose all of them as public ports. No functional RTL is changed.
+The nominal symbol sampler is used only to reconstruct the bit stream; it is not used as the independent timing measurement. The scoreboard checks independent D+/D- transition timestamps, LS/FS consecutive and paired transition jitter, average source rate, and actual LS/FS EOP SE0 width. For HS, the digital checker does not claim analog eye, voltage, impedance or rise/fall compliance.
 
-## 5. Running with Cadence Xcelium
+The RX monitor records `rx_sync_err` separately from `rx_align_err`; a sync-error pulse is an idle-time event and is not attached to an individual packet. Broken-SYNC tests use the separate sticky `sync_error_seen` monitor flag. Assertions check that SIE-facing RX outputs only change in `sie_clk_en` cycles.
 
-Run commands from `sim/`.
+## 4. CDR behavior checked
 
-### Compile and elaborate
+The testbench checks the CDR v8 behavioral contract:
+
+| Speed | CDR behavior | Expected `cdr_strobe` |
+|---|---|---|
+| LS | Edge-resynchronized LS/FS core, OSR 320 | One clock pulse per 320 PHY clocks |
+| FS | Edge-resynchronized LS/FS core, OSR 40 | One clock pulse per 40 PHY clocks |
+| HS | 2-FF rising-edge synchronizer and falling-edge retimer | High every PHY clock while HS is selected |
+
+CDR v8 has no lock output or lock FSM. PHY-05 therefore checks observable strobe cadence, reset behavior and restart/reacquisition; it does not depend on a nonexistent `cdr_locked` signal.
+
+**HS architecture assumption:** CDR v8 describes the 480 MHz `clk` as locked to incoming HS data. The HS path is a 2-FF synchronizer plus a falling-edge retimer, not a phase-tracking CDR. PHY-14's TX-to-RX loopback uses the DUT's own clock and verifies synchronous integration; it does not, by itself, prove reception from an independently clocked peer at all ±500 ppm phase/frequency corners. HS analog eye, voltage, impedance and rise/fall compliance are outside digital RTL simulation. See `docs/MICROARCHITECTURE_ALIGNMENT.md`.
+
+## 5. Compile and run with Xcelium 20.09
+
+Run commands from `sim/`:
 
 ```bash
+cd usb_sim_up-main/sim
+make clean
 make compile
 ```
 
-Equivalent direct command:
+Run the full-path three-speed test first:
 
 ```bash
-xrun -64bit -uvm -sv -access +rwc -f filelist.f -top tb_top -elaborate -l compile.log
+make run TEST=usb_phy_full_path_speed_test SEED=1
 ```
 
-### Run one test
+Run directed tests:
 
 ```bash
-./run_test.sh usb_phy_tx_encoding_test 1
+make run TEST=usb_phy_reset_clock_mode_test SEED=1
+make run TEST=usb_phy_tx_sie_protocol_test SEED=1
+make run TEST=usb_phy_tx_encoding_test SEED=1
+make run TEST=usb_phy_tx_eop_packet_test SEED=1
+make run TEST=usb_phy_cdr_lock_recovery_test SEED=1
+make run TEST=usb_phy_cdr_timing_stress_test SEED=1
+make run TEST=usb_phy_rx_valid_packet_test SEED=1
+make run TEST=usb_phy_rx_sync_guard_test SEED=1
+make run TEST=usb_phy_rx_eop_line_fault_test SEED=1
+make run TEST=usb_phy_rx_stuff_align_test SEED=1
+make run TEST=usb_phy_rx_bus_reset_test SEED=1
+make run TEST=usb_phy_rx_elastic_flow_test SEED=1
+make run TEST=usb_phy_rx_elastic_overflow_test SEED=1
 ```
 
-or:
+Run randomized tests:
 
 ```bash
-xrun -64bit -uvm -sv -access +rwc -f filelist.f -top tb_top \
-  +UVM_TESTNAME=usb_phy_tx_encoding_test -svseed 1 +USB_RANDOM_PKTS=500 \
-  -l usb_phy_tx_encoding_test.log
+make run TEST=usb_phy_tx_random_traffic_test SEED=10 USB_RANDOM_PKTS=1000
+make run TEST=usb_phy_rx_random_packet_test SEED=20 USB_RANDOM_PKTS=1000
+make run TEST=usb_phy_rx_random_fault_recovery_test SEED=30 USB_RANDOM_PKTS=500
+make run TEST=usb_phy_cdr_random_timing_test SEED=40 USB_RANDOM_PKTS=500
+make run TEST=usb_phy_elastic_random_stress_test SEED=50 USB_RANDOM_PKTS=1000
+make run TEST=usb_phy_mixed_path_random_regression_test SEED=60 USB_RANDOM_PKTS=1000
 ```
 
-### Run the test list
+Run the complete test list:
 
 ```bash
-python3 run_regression.py --seed 100 --random-packets 500
+make regression
 ```
 
-Run a single test from the regression script:
+Or select one regression item through the Python runner:
 
 ```bash
-python3 run_regression.py --test usb_phy_rx_valid_packet_test --seed 25
+python3 run_regression.py --test PHY-14 --seed 1 --random-packets 500
 ```
 
-The runner writes a per-test log and `regression_summary.txt`. `PHY-22` through `PHY-25` are explicitly tagged as expected blocked/failed because the current `phy_top` interface does not expose the port/chirp, suspend/resume, port-detect and test-mode/hub controls required by those testplan rows. `PHY-33` is an intentional SIE-contract negative test and is marked as an expected assertion failure. Do not interpret those statuses as product pass results.
+`Makefile`, `run_test.sh` and `run_regression.py` pass `-coverage all` and `-timescale 1ns/1ps` consistently. The regression runner reads classifications from `tests.f`, uses deterministic incrementing seeds and writes `regression_summary.txt`.
 
-### Useful plusargs
+## 6. Testplan IDs
 
-- `+UVM_TESTNAME=<test_class>`: choose an individual UVM testcase.
-- `-svseed <seed>`: make randomized traffic reproducible.
-- `+USB_RANDOM_PKTS=<count>`: number of randomized packets per speed in PHY-16 and PHY-17 (default 500).
-- `+USB_DUMP_WAVES`: enable SHM wave dumping from `tb_top`.
+The project retains the testplan IDs present in the uploaded workbook: PHY-01 through PHY-14 and PHY-16 through PHY-34. PHY-15 is not present in the source testplan and has not been invented. Each populated testplan ID has a separately registered UVM test class/file.
 
-## 6. Testcase files and testplan mapping
+PHY-22 through PHY-25 are interface/architecture gap tests. They must be reported as blocked when the corresponding documented top-level controls are absent; they are not functional passes. PHY-33 is an intentional negative assertion test.
 
-There is one UVM test class and one source file for every testcase ID found in the supplied workbook. The workbook has 33 populated testcase rows: PHY-01 to PHY-14 and PHY-16 to PHY-34. It does not contain PHY-15; no testcase was fabricated for that missing ID.
+## 7. Debug workflow
 
-| Test ID | UVM test class | Main scope |
-|---|---|---|
-| PHY-01 | `usb_phy_reset_clock_mode_test` | Reset, speed selection, SIE clock-enable and recovery |
-| PHY-02 | `usb_phy_tx_sie_protocol_test` | SIE byte handshake, SOP/EOP, stalls and ready timing |
-| PHY-03 | `usb_phy_tx_encoding_test` | NRZI, bit stuffing, payload patterns and boundary runs |
-| PHY-04 | `usb_phy_tx_eop_packet_test` | Packet endings, SOF hint, back-to-back behavior |
-| PHY-05 | `usb_phy_cdr_lock_recovery_test` | CDR strobe cadence and reset/reacquisition; checks the CDR v8 contract without using a lock signal |
-| PHY-06 | `usb_phy_cdr_timing_stress_test` | Source phase, frequency-offset, transition timing and jitter stress; no TED/loop-filter assumption |
-| PHY-07 | `usb_phy_rx_valid_packet_test` | Valid packet reception, lengths, byte ordering and markers |
-| PHY-08 | `usb_phy_rx_sync_guard_test` | Nominal and malformed SYNC handling |
-| PHY-09 | `usb_phy_rx_eop_line_fault_test` | EOP boundaries, SE1, stuck line and missing EOP |
-| PHY-10 | `usb_phy_rx_stuff_align_test` | Stuff removal, malformed stuff and byte alignment |
-| PHY-11 | `usb_phy_rx_bus_reset_test` | LS/FS reset SE0 threshold and HS reset-status isolation |
-| PHY-12 | `usb_phy_rx_elastic_flow_test` | Elastic-buffer flow, SIE-enable stalls and packet data |
-| PHY-13 | `usb_phy_rx_elastic_overflow_test` | Elastic-buffer overflow stress |
-| PHY-14 | `usb_phy_full_path_speed_test` | TX/RX integration and turnaround at LS/FS/HS |
-| PHY-16 | `usb_phy_tx_random_traffic_test` | At least 500 randomized TX packets per speed by default |
-| PHY-17 | `usb_phy_rx_random_packet_test` | At least 500 randomized RX packets per speed by default |
-| PHY-18 | `usb_phy_rx_random_fault_recovery_test` | Random RX fault injection and clean-packet recovery |
-| PHY-19 | `usb_phy_cdr_random_timing_test` | Random timing/phase stress |
-| PHY-20 | `usb_phy_elastic_random_stress_test` | Randomized elastic-buffer and SIE-enable stress |
-| PHY-21 | `usb_phy_mixed_path_random_regression_test` | Mixed speed, TX/RX direction, data and fault traffic |
-| PHY-22 | `usb_phy_hs_reset_chirp_gap_test` | HS reset/chirp negotiation gap; blocked by missing top-level port controls |
-| PHY-23 | `usb_phy_suspend_resume_gap_test` | Suspend/resume gap; blocked by missing top-level controls/status |
-| PHY-24 | `usb_phy_port_detect_gap_test` | Port detection gap; blocked by missing termination/connect interface |
-| PHY-25 | `usb_phy_testmode_hub_gap_test` | Test-mode/hub gap; blocked by missing test-mode and hub controls |
-| PHY-26 | `usb_phy_rx_encoding_error_test` | Directed RX encoding-error injection and recovery |
-| PHY-27 | `usb_phy_rx_line_reset_error_test` | RX line-state and reset-related fault injection |
-| PHY-28 | `usb_phy_rx_buffer_error_test` | RX buffer overflow/error injection |
-| PHY-29 | `usb_phy_tx_data_rate_clk_test` | TX bit-tick rate at the default 480 MHz clock |
-| PHY-30 | `usb_phy_tx_line_integrity_test` | TX line validity and no-SE1 checks |
-| PHY-31 | `usb_phy_tx_inter_packet_gap_test` | Consecutive packet and direction turnaround gaps |
-| PHY-32 | `usb_phy_tx_max_length_test` | Long/max-size byte-stream stress by speed |
-| PHY-33 | `usb_phy_tx_sie_contract_violation_test` | Intentional SIE handshake violation; SVA should fire |
-| PHY-34 | `usb_phy_tx_latency_phase_test` | SIE-enable phase sweep and TX timing |
+1. Check `compile.log` for Xcelium compile/elaboration errors.
+2. Check the selected `<TEST>.log` for `UVM_ERROR`, `UVM_FATAL`, timeout and scoreboard comparison rows.
+3. For TX failures, inspect `dp`, `dm`, `tx_valid`, SIE handshake, the sampled symbol stream and independently timestamped D+/D- transitions.
+4. For RX failures, inspect `analog_d_plus`, `analog_d_minus`, CDR outputs, `recovered_bit_clk`, SYNC/EOP pulses, RX controller byte stream and SIE outputs.
+5. For HS failures specifically, inspect `dut.dut_cdr.hs_dp_out`, `hs_dm_out`, `hs_strobe`, `dut.d_plus`, `dut.d_minus`, `dut.recovered_bit_clk`, `dut.dut_rx.sop_det`, `ctl_active`, `ctl_valid` and `ctl_data`.
 
-The actual test stimulus and oracle limits must be reviewed against the final architecture contract. A test file being present is not the same as its scenario having passed simulation or achieving coverage closure.
+The exact updated RTL / testbench mapping and source-selection notes are in `docs/MICROARCHITECTURE_ALIGNMENT.md`.
 
-## 7. Micro-architecture reference alignment and RTL discrepancy
+## 8. Verification policy and limitations
 
-The project includes both uploaded references:
-
-- `USB_2_0_CDR_Micro-Architecture_v8.docx`
-- `USB_2_0_PHY_Final_Micro-Architecture_Specification_rev3.docx`
-
-The verification intent follows those documents, but the latest supplied RTL archive does not implement the same CDR interface/architecture. This is a source mismatch, not a testbench compile workaround.
-
-| Area | CDR v8 / PHY Rev 3.0 requirement | RTL currently supplied in `rtl/` |
-|---|---|---|
-| CDR top | `usb_cdr_top` with `clk`, `rst_n`, `speed`, `dp`, `dm`, `dp_out`, `dm_out`, `cdr_strobe` | `usb2_cdr_top` with `clk_sys`, `rstn`, `enable`, `speed`, `rx_serial`, `dp`, `dm`, `dp_out`, `dm_out`, `recovered_bit_clk` |
-| LS/FS recovery | 480-MHz sampling clock; OSR 320 LS / 40 FS; D+ edge restarts a phase counter; sample at bit centre | Legacy oversampling + TED + loop filter + NCO + lock FSM; LS clock-enable divides by 8 |
-| HS recovery | HS retimer: rising-edge 2-FF synchronizer, falling-edge resampling, strobe high every clock | `en_eff = enable & (speed != 2'b10)` disables this CDR in HS |
-| Lock / quality | No lock FSM, NCO, TED, loop filter, `locked` output or quality output | Legacy CDR contains a lock FSM and internal `locked` signal |
-| `phy_top` analog inputs | Rev 3.0 lists only `analog_d_plus` and `analog_d_minus` | Current RTL additionally has `analog_enable` and `analog_serial` |
-
-The CDR v8 document states that LS/FS strobes are one-clock pulses at one pulse per bit (320 PHY clocks for LS and 40 for FS), while HS `cdr_strobe` is high every clock. It also states that the strobes continue through EOP and idle after acquisition. Those are the behaviors checked by `check_cdr_strobe_rate()` in PHY-05. The test does not check a `locked` signal because the v8 architecture has no lock indication.
-
-The supplied RTL source still has the legacy CDR implementation described in the right-hand column. With verification-only changes, this project does not replace that CDR, synthesize a fake HS strobe, or bypass the RX sampling input. Therefore PHY-05 / PHY-06 and HS RX tests are expected to reveal any mismatch between this RTL archive and the uploaded micro-architecture. To verify the v8 CDR successfully, the corresponding CDR RTL revision must be supplied; the PHY Rev 3.0 document says the CDR RTL itself was not included in that architecture package.
-
-### Additional top-level scope limits
-
-- PHY-22 through PHY-25 remain separate tests, but the supplied `phy_top` has no complete controls/observability for chirp negotiation, suspend/resume, port connect/disconnect, termination/squelch, USB test modes or hub repeater behavior. These tests must report blockers; they must not silently pass.
-- PHY-33 intentionally violates the SIE hold contract. It is a negative test and should produce the designated assertion/error.
-- PHY-29 tests the default 480-MHz elaboration. A `CLK_HZ` sweep requires a separate elaboration for each project-supported clock configuration.
-- Digital RTL simulation cannot sign off transmitter voltage, rise/fall time, impedance, eye mask, receiver analog sensitivity, cable loss or full electrical jitter compliance. Those require AMS/electrical analysis and/or compliance measurements.
-
-## 8. Debug workflow
-
-1. Compile/elaborate before running functional tests.
-2. Start with PHY-01, PHY-03, PHY-04 and PHY-07.
-3. For TX mismatches, inspect `usb_bus_monitor` symbols and the scoreboard's first SYNC/NRZI/stuff/EOP mismatch.
-4. For RX mismatches, inspect BFM line timing, `analog_d_plus`, `analog_d_minus`, `recovered_bit_clk`, RX status pulses and `DataOut`.
-5. Re-run with the same `-svseed` and enable SHM dumping with `+USB_DUMP_WAVES`.
-6. Preserve genuine DUT failures. Change verification code only when stimulus/checker logic is wrong; do not edit functional RTL to make a test pass.
-
-## 9. Current validation status
-
-The compile error from the first user-provided Xcelium log was caused by the cover-bin names `small` and `medium`, which are SystemVerilog reserved strength keywords. They have been renamed to `len_2_3` and `len_4_16` (and the remaining length bins now use the `len_*` prefix). The subsequent package-bind error in that log is a parser cascade from those two syntax errors.
-
-Static checks can verify filelist paths, include paths, package registration and script syntax. Cadence Xcelium is not installed in this container, so an actual SystemVerilog compile/elaboration cannot be claimed here. Re-run `make compile` in the Cadence environment after using this corrected archive; treat any new diagnostic as a separate issue and provide the complete log.
+- Functional DUT RTL is included unchanged from the supplied updated RTL archive.
+- All fixes in this package are in the testbench, compile filelist, bus routing, monitor, scoreboard or scripts.
+- A failed DUT check must remain visible; the scoreboard is not weakened to obtain a pass.
+- Digital RTL simulation does not establish analog electrical compliance such as voltage levels, output impedance, eye masks or rise/fall times.
+- This workspace does not contain Cadence Xcelium. The project has been statically reviewed, but the final compile/elaboration and functional regressions must be executed in the user's Xcelium environment.

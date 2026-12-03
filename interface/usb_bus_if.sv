@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 interface usb_bus_if(input logic clk);
   logic rst_n;
   logic [1:0] usb_speed;
@@ -37,3 +38,4 @@ interface usb_bus_if(input logic clk);
   modport USB_BFM_DRIVER(clocking cb_drv, input clk);
   modport USB_BUS_MONITOR(clocking cb_mon, input clk);
 endinterface
+

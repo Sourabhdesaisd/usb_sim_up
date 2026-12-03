@@ -1,4 +1,4 @@
-//`timescale 1ns/1fs
+`timescale 1ns/1ps
 
 module tb_top;
   import uvm_pkg::*;
@@ -149,10 +149,12 @@ module tb_top;
     run_test();
   end
 
-  initial begin
-    if ($test$plusargs("USB_DUMP_WAVES")) begin
-      $shm_open("usb_phy_wave.shm");
-      $shm_probe("ACTMF");
-    end
+  initial begin 
+    $shm_open("wave.shm");
+    $shm_probe("ACTMF");
+
   end
+
+  
 endmodule
+

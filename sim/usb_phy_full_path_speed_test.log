@@ -1,0 +1,734 @@
+xrun(64): 20.09-s009: (c) Copyright 1995-2021 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	20.09-s009: Started on Dec 03, 2026 at 08:44:34 IST
+xrun
+	-64bit
+	-uvm
+	-sv
+	-access +rwc
+	-coverage all
+	-timescale 1ns/1ps
+	-f filelist.f
+		-incdir ../rtl
+		-incdir ../interface
+		-incdir ../tb
+		-incdir ../agents/sie_agent
+		-incdir ../agents/usb_bus_agent
+		-incdir ../reference_model
+		-incdir ../env
+		-incdir ../sequences
+		-incdir ../tests
+		../rtl/pkg.sv
+		../rtl/bit_enable.sv
+		../rtl/piso.sv
+		../rtl/bit_stuffer.sv
+		../rtl/nrzi_encoder.sv
+		../rtl/tx_data_line_state_converter.sv
+		../rtl/eop.sv
+		../rtl/tx_phy_mux.sv
+		../rtl/phy_tx_top.sv
+		../rtl/line_state_detector.sv
+		../rtl/bus_reset.sv
+		../rtl/sync_deglitch.sv
+		../rtl/oversampler.sv
+		../rtl/edge_err_detection.sv
+		../rtl/loop_filter.sv
+		../rtl/phase_acc.sv
+		../rtl/sampler.sv
+		../rtl/FSM.sv
+		../rtl/top.sv
+		../rtl/nrzi_decoder.sv
+		../rtl/bit_unstuffer.sv
+		../rtl/sipo.sv
+		../rtl/sync_eop_detector.sv
+		../rtl/rx_ctrl.sv
+		../rtl/usb_rx_elastic_buffer.sv
+		../rtl/phy_rx_top.sv
+		../rtl/phy_top.sv
+		../rtl/usb_sie_clk_gen.sv
+		../interface/usb_phy_if.sv
+		../interface/usb_bus_if.sv
+		../tb/usb_phy_tb_pkg.sv
+		../assertions/usb_phy_sva.sv
+		../top/tb_top.sv
+	-top tb_top
+	+UVM_TESTNAME=usb_phy_full_path_speed_test
+	-svseed 1
+	+USB_RANDOM_PKTS=500
+	-l usb_phy_full_path_speed_test.log
+
+   User defined plus("+") options:
+	+USB_RANDOM_PKTS=500
+
+Compiling UVM packages (uvm_pkg.sv cdns_uvm_pkg.sv) using uvmhome location /tools/cadence_march2021/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d
+file: ../rtl/pkg.sv
+	package worklib.usb_phy_pkg:sv
+		errors: 0, warnings: 0
+file: ../rtl/bit_enable.sv
+	module worklib.usb_speed_tick:sv
+		errors: 0, warnings: 0
+file: ../rtl/piso.sv
+	module worklib.usb_piso:sv
+		errors: 0, warnings: 0
+file: ../rtl/bit_stuffer.sv
+	module worklib.usb2_bit_stuffer:sv
+		errors: 0, warnings: 0
+file: ../rtl/nrzi_encoder.sv
+	module worklib.usb_nrzi_encoder:sv
+		errors: 0, warnings: 0
+file: ../rtl/tx_data_line_state_converter.sv
+	module worklib.tx_line_state_converter:sv
+		errors: 0, warnings: 0
+file: ../rtl/eop.sv
+	module worklib.usb_eop_gen:sv
+		errors: 0, warnings: 0
+file: ../rtl/tx_phy_mux.sv
+	module worklib.usb_tx_line_mux:sv
+		errors: 0, warnings: 0
+file: ../rtl/phy_tx_top.sv
+	module worklib.phy_tx_top:sv
+		errors: 0, warnings: 0
+file: ../rtl/line_state_detector.sv
+	module worklib.usb2_rx_line_state_detector:sv
+		errors: 0, warnings: 0
+file: ../rtl/bus_reset.sv
+	module worklib.usb2_rx_reset_detect:sv
+		errors: 0, warnings: 0
+file: ../rtl/sync_deglitch.sv
+	module worklib.usb2_cdr_sync_deglitch:sv
+		errors: 0, warnings: 0
+file: ../rtl/oversampler.sv
+	module worklib.usb2_cdr_oversampler:sv
+		errors: 0, warnings: 0
+file: ../rtl/edge_err_detection.sv
+	module worklib.usb2_cdr_error_detection:sv
+		errors: 0, warnings: 0
+file: ../rtl/loop_filter.sv
+	module worklib.usb2_cdr_loop_filter:sv
+		errors: 0, warnings: 0
+file: ../rtl/phase_acc.sv
+	module worklib.usb2_cdr_phase_acc:sv
+		errors: 0, warnings: 0
+file: ../rtl/sampler.sv
+	module worklib.usb2_cdr_sampler:sv
+		errors: 0, warnings: 0
+file: ../rtl/FSM.sv
+	module worklib.usb2_cdr_lock_fsm:sv
+		errors: 0, warnings: 0
+file: ../rtl/top.sv
+	module worklib.usb2_cdr_top:sv
+		errors: 0, warnings: 0
+file: ../rtl/nrzi_decoder.sv
+	module worklib.usb2_nrzi_decoder:sv
+		errors: 0, warnings: 0
+file: ../rtl/bit_unstuffer.sv
+	module worklib.usb2_bit_unstuffer:sv
+		errors: 0, warnings: 0
+file: ../rtl/sipo.sv
+	module worklib.usb_sipo:sv
+		errors: 0, warnings: 0
+file: ../rtl/sync_eop_detector.sv
+	module worklib.usb2_rx_sync_eop_detector:sv
+		errors: 0, warnings: 0
+file: ../rtl/rx_ctrl.sv
+	module worklib.usb2_rx_ctrl:sv
+		errors: 0, warnings: 0
+file: ../rtl/usb_rx_elastic_buffer.sv
+	module worklib.usb_rx_elastic_buffer:sv
+		errors: 0, warnings: 0
+file: ../rtl/phy_rx_top.sv
+	module worklib.phy_rx_top:sv
+		errors: 0, warnings: 0
+file: ../rtl/phy_top.sv
+	module worklib.phy_top:sv
+		errors: 0, warnings: 0
+file: ../rtl/usb_sie_clk_gen.sv
+	module worklib.usb_sie_clk_gen:sv
+		errors: 0, warnings: 0
+file: ../interface/usb_phy_if.sv
+	interface worklib.usb_phy_if:sv
+		errors: 0, warnings: 0
+file: ../interface/usb_bus_if.sv
+	interface worklib.usb_bus_if:sv
+		errors: 0, warnings: 0
+file: ../tb/usb_phy_tb_pkg.sv
+	package worklib.usb_phy_tb_pkg:sv
+		errors: 0, warnings: 0
+file: ../assertions/usb_phy_sva.sv
+	module worklib.usb_phy_sva:sv
+		errors: 0, warnings: 0
+file: ../top/tb_top.sv
+	module worklib.tb_top:sv
+		errors: 0, warnings: 0
+xmvlog: *W,SPDUSD: Include directory ../rtl given but not used.
+xmvlog: *W,SPDUSD: Include directory ../interface given but not used.
+	Total errors/warnings found outside modules and primitives:
+		errors: 0, warnings: 2
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		usb_phy_pkg
+		$unit_0x66b89046
+		uvm_pkg
+		cdns_uvmapi
+		cdns_assert2uvm_pkg
+		cdns_uvm_pkg
+		usb_phy_tb_pkg
+		tb_top
+xmelab: *W,DSEMEL: This SystemVerilog design will be simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+
+	Extracting FSMs for coverage:
+		worklib.usb_sie_clk_gen
+		worklib.usb_speed_tick
+		worklib.usb_piso
+			FSM extracted for state register state
+		worklib.usb2_bit_stuffer
+		worklib.usb_nrzi_encoder
+		worklib.tx_line_state_converter
+		worklib.usb_eop_gen
+			FSM extracted for state register state
+		worklib.usb_tx_line_mux
+		worklib.phy_tx_top
+		worklib.usb2_rx_line_state_detector
+		worklib.usb2_rx_reset_detect
+		worklib.usb2_rx_sync_eop_detector
+		worklib.usb2_rx_ctrl
+		worklib.usb2_nrzi_decoder
+		worklib.usb2_bit_unstuffer
+		worklib.usb_sipo
+		worklib.usb_rx_elastic_buffer
+		worklib.phy_rx_top
+		worklib.usb2_cdr_sync_deglitch
+		worklib.usb2_cdr_oversampler
+		worklib.usb2_cdr_error_detection
+		worklib.usb2_cdr_loop_filter
+		worklib.usb2_cdr_phase_acc
+		worklib.usb2_cdr_sampler
+		worklib.usb2_cdr_lock_fsm
+			FSM extracted for state register state
+		worklib.usb2_cdr_top
+		worklib.phy_top
+		worklib.usb_phy_sva
+		worklib.tb_top
+	Total FSMs extracted = 3
+	Building instance overlay tables: ........
+xmelab: *W,COVFHT: FSM hold transitions (transitions to the current state) are not extracted for any FSM in default mode.
+............ Done
+	Enabling instrumentation for coverage types: block expression FSM toggle functional
+xmelab: *W,COVDCL: By default expression coverage is scored only for Verilog logical operators (|| and &&) and VHDL logical operators (OR, AND, NOR, and NAND), and is scored only in condition expressions. To score coverage for other operators and for expressions in other statements, use the "set_expr_coverable_operators" and "set_expr_coverable_statements" coverage configuration file commands with suitable options at elaboration.
+	Generating native compiled code:
+		worklib.usb2_cdr_lock_fsm:sv <0x38212f0a>
+			streams:  17, words: 10277
+		worklib.usb2_cdr_sampler:sv <0x1c3aa4a5>
+			streams:  12, words:  4764
+		worklib.usb2_cdr_phase_acc:sv <0x25af68ad>
+			streams:  11, words:  3661
+		worklib.usb2_cdr_loop_filter:sv <0x6307bcbb>
+			streams:  17, words:  6946
+		worklib.usb2_cdr_error_detection:sv <0x14467253>
+			streams:  10, words:  4333
+		worklib.usb2_cdr_oversampler:sv <0x21b8063e>
+			streams:   3, words:  3196
+		worklib.usb2_cdr_sync_deglitch:sv <0x7f71c52e>
+			streams:  10, words:  3651
+		worklib.usb2_cdr_top:sv <0x6e8cae81>
+			streams:  11, words:  4350
+		worklib.usb_rx_elastic_buffer:sv <0x1b2c2e7d>
+			streams:  40, words: 36571
+		worklib.usb_sipo:sv <0x7180d218>
+			streams:   8, words:  4389
+		worklib.usb2_bit_unstuffer:sv <0x3b61850b>
+			streams:   7, words:  4855
+		worklib.usb2_nrzi_decoder:sv <0x337f4f6b>
+			streams:   5, words:  2856
+		worklib.usb2_rx_ctrl:sv <0x468b9975>
+			streams:  49, words: 38791
+		worklib.usb2_rx_sync_eop_detector:sv <0x7edc10f0>
+			streams:  15, words: 17140
+		worklib.usb2_rx_reset_detect:sv <0x03e6ef16>
+			streams:   4, words:  2194
+		worklib.usb2_rx_line_state_detector:sv <0x1dd498d2>
+			streams:   1, words:  4415
+		worklib.phy_rx_top:sv <0x0ecf36e1>
+			streams:  84, words: 30500
+		worklib.usb_tx_line_mux:sv <0x3a49fb2f>
+			streams:   1, words:  2725
+		worklib.usb_eop_gen:sv <0x4f23e9c1>
+			streams:  11, words: 12635
+		worklib.tx_line_state_converter:sv <0x77ab84cc>
+			streams:   3, words:  1312
+		worklib.usb_nrzi_encoder:sv <0x41d38efb>
+			streams:   6, words:  4032
+		worklib.usb2_bit_stuffer:sv <0x09863a99>
+			streams:  11, words:  6226
+		worklib.usb_piso:sv <0x49fe2a0f>
+			streams:  16, words: 17608
+		worklib.usb_speed_tick:sv <0x19ce8ad1>
+			streams:   5, words:  3389
+		worklib.usb_sie_clk_gen:sv <0x1e4ac536>
+			streams:   5, words:  2673
+		worklib.uvm_pkg:sv <0x4b534b21>
+			streams:   8, words:  7551
+		worklib.uvm_pkg:sv <0x720f2525>
+			streams:   8, words:  7211
+		worklib.uvm_pkg:sv <0x4ee80bc9>
+			streams:   7, words:  6621
+		worklib.uvm_pkg:sv <0x0f7cb878>
+			streams:   7, words:  1927
+		worklib.uvm_pkg:sv <0x262d8f79>
+			streams:   8, words:  2774
+		worklib.uvm_pkg:sv <0x18db13a3>
+			streams:  22, words: 50873
+		worklib.uvm_pkg:sv <0x2675aa1a>
+			streams:   7, words:  1927
+		worklib.uvm_pkg:sv <0x21ada4ef>
+			streams:   7, words:  3099
+		worklib.uvm_pkg:sv <0x6554c882>
+			streams:  28, words: 26694
+		worklib.uvm_pkg:sv <0x61b0628b>
+			streams:  27, words: 25367
+		worklib.uvm_pkg:sv <0x1a963d39>
+			streams:  23, words: 24858
+		worklib.uvm_pkg:sv <0x03deabbe>
+			streams:  14, words:  5954
+		worklib.uvm_pkg:sv <0x75700ca9>
+			streams:  26, words: 35009
+		worklib.uvm_pkg:sv <0x758573bc>
+			streams:   7, words:  2431
+		worklib.uvm_pkg:sv <0x0dcb8134>
+			streams:  14, words: 16724
+		worklib.uvm_pkg:sv <0x0d7b3247>
+			streams:  26, words: 30488
+		worklib.uvm_pkg:sv <0x49de5881>
+			streams:  25, words: 57504
+		worklib.uvm_pkg:sv <0x0a79834f>
+			streams:  27, words: 33214
+		worklib.uvm_pkg:sv <0x7cc502dc>
+			streams:  26, words: 47621
+		worklib.uvm_pkg:sv <0x2f1b815c>
+			streams:  27, words: 35997
+		worklib.uvm_pkg:sv <0x3863cf65>
+			streams:  25, words: 53131
+		worklib.uvm_pkg:sv <0x3565b72e>
+			streams:  27, words: 38075
+		worklib.uvm_pkg:sv <0x0a3b821e>
+			streams:  25, words: 58762
+		worklib.uvm_pkg:sv <0x3ff1416a>
+			streams:  27, words: 42701
+		worklib.uvm_pkg:sv <0x0e3e6166>
+			streams:  25, words: 51719
+		worklib.uvm_pkg:sv <0x6e87e8a1>
+			streams:  25, words: 54697
+		worklib.uvm_pkg:sv <0x0b05682e>
+			streams:  27, words: 35281
+		worklib.uvm_pkg:sv <0x76539438>
+			streams:  25, words: 51347
+		worklib.uvm_pkg:sv <0x52c39ba6>
+			streams:  28, words: 83359
+		worklib.uvm_pkg:sv <0x56bd0cd9>
+			streams:  59, words: 81740
+		worklib.cdns_uvm_pkg:sv <0x4f9ec375>
+			streams:  27, words: 34504
+		worklib.cdns_uvm_pkg:sv <0x09b7e77a>
+			streams:   8, words:  4031
+		worklib.cdns_uvm_pkg:sv <0x6e142404>
+			streams:  10, words:  8705
+		worklib.uvm_pkg:sv <0x27474489>
+			streams:  23, words: 20388
+		worklib.uvm_pkg:sv <0x32fbf1f4>
+			streams:  23, words: 20388
+		worklib.uvm_pkg:sv <0x583e1367>
+			streams:  23, words: 20388
+		worklib.uvm_pkg:sv <0x49f3f6e4>
+			streams:  23, words: 20388
+		worklib.uvm_pkg:sv <0x7e1b5235>
+			streams:  23, words: 20388
+		worklib.uvm_pkg:sv <0x01d7ff13>
+			streams:  23, words: 20388
+		worklib.uvm_pkg:sv <0x3f16a8ac>
+			streams:  23, words: 20388
+		worklib.uvm_pkg:sv <0x06a74455>
+			streams:  23, words: 20388
+		worklib.uvm_pkg:sv <0x3d0a3877>
+			streams:  23, words: 20388
+		worklib.uvm_pkg:sv <0x05e23082>
+			streams:  23, words: 20388
+		worklib.uvm_pkg:sv <0x3a17084c>
+			streams:  23, words: 20388
+		worklib.uvm_pkg:sv <0x0984e8ae>
+			streams:  23, words: 20388
+		worklib.uvm_pkg:sv <0x519de5b0>
+			streams:  23, words: 20388
+		worklib.uvm_pkg:sv <0x12eb5d62>
+			streams:  23, words: 20388
+		worklib.uvm_pkg:sv <0x194749e9>
+			streams:  23, words: 20388
+		worklib.uvm_pkg:sv <0x2eff6c2d>
+			streams:  23, words: 20388
+		worklib.uvm_pkg:sv <0x0dfb41cd>
+			streams:  23, words: 20388
+		worklib.uvm_pkg:sv <0x46af13a6>
+			streams:  23, words: 20388
+		worklib.uvm_pkg:sv <0x62c4ffe7>
+			streams:  23, words: 20388
+		worklib.uvm_pkg:sv <0x0504f6de>
+			streams:  23, words: 20388
+		worklib.uvm_pkg:sv <0x71183d5a>
+			streams:  23, words: 20388
+		worklib.uvm_pkg:sv <0x493c3885>
+			streams:  23, words: 20388
+		worklib.uvm_pkg:sv <0x05168fdd>
+			streams:  23, words: 20388
+		worklib.uvm_pkg:sv <0x17467d7f>
+			streams:  23, words: 20388
+		worklib.uvm_pkg:sv <0x695889cc>
+			streams:  23, words: 20388
+		worklib.uvm_pkg:sv <0x14aa3493>
+			streams:  23, words: 20388
+		worklib.uvm_pkg:sv <0x060b17f1>
+			streams:  23, words: 20388
+		worklib.uvm_pkg:sv <0x505c0d30>
+			streams:  23, words: 20388
+		worklib.uvm_pkg:sv <0x7e4d38c5>
+			streams:  23, words: 20388
+		worklib.uvm_pkg:sv <0x0ee200fe>
+			streams:  23, words: 20388
+		worklib.uvm_pkg:sv <0x2b6f40cd>
+			streams:  23, words: 20388
+		worklib.uvm_pkg:sv <0x1298301d>
+			streams:  23, words: 20388
+		worklib.uvm_pkg:sv <0x477aa8b3>
+			streams:  23, words: 20388
+		worklib.usb_phy_tb_pkg:sv <0x337872a9>
+			streams:  42, words: 926745
+		worklib.uvm_pkg:sv <0x21b5b666>
+			streams:   7, words:  3099
+		worklib.uvm_pkg:sv <0x75cce7ef>
+			streams:  90, words: 120608
+		worklib.uvm_pkg:sv <0x47631e42>
+			streams:  24, words: 21746
+		worklib.uvm_pkg:sv <0x1de03d1d>
+			streams:  24, words: 20943
+		worklib.uvm_pkg:sv <0x7f1d8804>
+			streams:  48, words: 57354
+		worklib.uvm_pkg:sv <0x04f3b811>
+			streams:  23, words: 19652
+		worklib.uvm_pkg:sv <0x48fdffd2>
+			streams:   9, words:  4539
+		worklib.uvm_pkg:sv <0x0e05ba0d>
+			streams:  28, words: 69243
+		worklib.usb_phy_tb_pkg:sv <0x7e870155>
+			streams:  61, words: 145347
+		worklib.uvm_pkg:sv <0x4693c120>
+			streams:   7, words:  3099
+		worklib.uvm_pkg:sv <0x00b7ac7b>
+			streams:  95, words: 134003
+		worklib.uvm_pkg:sv <0x0bbcae53>
+			streams:  24, words: 21949
+		worklib.uvm_pkg:sv <0x2b60b547>
+			streams:  34, words: 29586
+		worklib.uvm_pkg:sv <0x028c5073>
+			streams: 236, words: 327928
+		worklib.uvm_pkg:sv <0x41ac2b5e>
+			streams:  24, words: 21883
+		worklib.uvm_pkg:sv <0x2a85fc1e>
+			streams:  33, words: 32058
+		worklib.uvm_pkg:sv <0x522a6841>
+			streams: 298, words: 341948
+		worklib.uvm_pkg:sv <0x376dc0a4>
+			streams:  24, words: 21976
+		worklib.uvm_pkg:sv <0x0e467fd3>
+			streams:  24, words: 22498
+		worklib.uvm_pkg:sv <0x398c6326>
+			streams:  24, words: 21741
+		worklib.tb_top:sv <0x31f38861>
+			streams: 190, words: 220415
+		worklib.usb_phy_tb_pkg:sv <0x029fb24d>
+			streams:   6, words:  2656
+		worklib.cdns_uvm_pkg:sv <0x7f6216f0>
+			streams: 134, words: 246065
+		worklib.cdns_uvmapi:svp <0x427df8d1>
+			streams:  27, words: 31790
+		worklib.cdns_assert2uvm_pkg:sv <0x58cf1aad>
+			streams:   3, words:  2239
+		worklib.uvm_pkg:sv <0x7ed237d6>
+			streams: 4438, words: 7173801
+		worklib.usb_phy_if:sv <0x1f2d6ff2>
+			streams:  73, words: 39128
+		worklib.usb_bus_if:sv <0x49233bd9>
+			streams:  31, words: 16365
+		worklib.phy_top:sv <0x4a217be4>
+			streams:  25, words: 13474
+		worklib.phy_tx_top:sv <0x1af61e82>
+			streams:  47, words: 20107
+		worklib.usb_phy_sva:sv <0x1e60d74f>
+			streams:  32, words: 26957
+xmelab: *W,COVNOEN: By default, toggle coverage is not supported for systemverilog enumerated nets and variables. To enable toggle coverage of these objects, specify the 'set_toggle_scoring -sv_enum' command in the coverage configuration file.
+    logic [ENT_W-1:0] mem [DEPTH];
+                        |
+xmelab: *W,COVMDD (../rtl/usb_rx_elastic_buffer.sv,94|24): Toggle coverage for bit, logic, reg, wire, enum and struct multi-dimensional static arrays and vectors is not supported by default. To enable toggle coverage for enum multi-dimensional static arrays specify 'set_toggle_scoring -sv_enum enable_mda' and for other multi-dimensional static arrays, specify 'set_toggle_scoring -sv_mda [<max_bit_base2_exponent>] [-sv_mda_of_struct]' ccf command in the coverage configuration file.
+	Building instance specific data structures.
+xmelab: *W,CGPIDF: Covergroup "per_instance" option , by default, is set as 0.
+xmelab: *N,COVCGN: Coverage configuration file command "set_covergroup -new_instance_reporting" can be specified to improve the scoping and naming of covergroup instances. It may be noted that subsequent merging of a coverage database saved with this command and a coverage database saved without this command is not allowed.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                       Instances  Unique
+		Modules:                      29      29
+		Interfaces:                    2       2
+		Verilog packages:              6       6
+		Registers:                 17178   11457
+		Scalar wires:                404       -
+		Vectored wires:               90       -
+		Named events:                 10      18
+		Always blocks:                69      69
+		Initial blocks:              421     205
+		Clocking blocks:               5       5
+		Clocking items:               55      55
+		Parallel blocks:              27      28
+		Cont. assignments:           134     155
+		Pseudo assignments:          193     193
+		Assertions:                    8       8
+		Covergroup Instances:          0       1
+		Compilation units:             1       1
+		SV Class declarations:       244     358
+		SV Class specializations:    493     493
+		Simulation timescale:        1ps
+	Writing initial simulation snapshot: worklib.tb_top:sv
+Loading snapshot worklib.tb_top:sv .................... Done
+SVSEED set from command line: 1
+xmsim: *W,RNDXCELON: A newer version of the SystemVerilog constraint solver is being used which has better support for array-solving, new solve-order mechanism, and seed stability enhancements..
+xmsim: *W,DSEM2009: This SystemVerilog design is simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+xcelium> source /tools/cadence_march2021/XCELIUM2009/tools/xcelium/files/xmsimrc
+xcelium> source /tools/cadence_march2021/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/additions/sv/files/tcl/uvm_sim.tcl
+xcelium> run
+----------------------------------------------------------------
+CDNS-UVM-1.1d (20.09-s009)
+(C) 2007-2013 Mentor Graphics Corporation
+(C) 2007-2013 Cadence Design Systems, Inc.
+(C) 2006-2013 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_MUST_HAVE_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test usb_phy_full_path_speed_test...
+UVM_INFO @ 0: reporter [UVMTOP] UVM testbench topology:
+-----------------------------------------------------------------------
+Name                          Type                          Size  Value
+-----------------------------------------------------------------------
+uvm_test_top                  usb_phy_full_path_speed_test  -     @2849
+  envh                        usb_phy_env                   -     @2941
+    bus_agt                   usb_bus_agent                 -     @3015
+      mon                     usb_bus_monitor               -     @3243
+        tx_wire_ap            uvm_analysis_port             -     @3293
+      slave_model             usb_slave_model               -     @3112
+        coverage_ap           uvm_analysis_port             -     @3212
+        expected_rx_ap        uvm_analysis_port             -     @3161
+    coverage                  usb_phy_coverage              -     @3079
+      cov_imp                 uvm_analysis_imp              -     @3354
+    sb                        usb_phy_scoreboard            -     @3045
+      rx_expected_imp         uvm_analysis_imp_rx_expected  -     @3505
+      rx_observed_imp         uvm_analysis_imp_rx_observed  -     @3554
+      tx_expected_imp         uvm_analysis_imp_tx_expected  -     @3405
+      tx_wire_imp             uvm_analysis_imp_tx_wire      -     @3456
+    sie_agt                   usb_sie_agent                 -     @2985
+      drv                     usb_sie_driver                -     @4229
+        rsp_port              uvm_analysis_port             -     @4328
+        seq_item_port         uvm_seq_item_pull_port        -     @4279
+      mon                     usb_sie_monitor               -     @4308
+        coverage_ap           uvm_analysis_port             -     @4554
+        loopback_expected_ap  uvm_analysis_port             -     @4456
+        rx_packet_ap          uvm_analysis_port             -     @4505
+        tx_accepted_ap        uvm_analysis_port             -     @4407
+      sqr                     usb_sie_sequencer             -     @3592
+        rsp_export            uvm_analysis_export           -     @3650
+        seq_item_export       uvm_seq_item_pull_imp         -     @4198
+        arbitration_queue     array                         0     -    
+        lock_queue            array                         0     -    
+        num_last_reqs         integral                      32    'd1  
+        num_last_rsps         integral                      32    'd1  
+-----------------------------------------------------------------------
+
+UVM_INFO ../tests/usb_phy_base_test.sv(337) @ 0: uvm_test_top [USB_TEST] Starting PHY-14
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94056131: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[0] Speed                EXPECTED={LS} ACTUAL={LS} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94056131: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[0] Symbol bit-time      EXPECTED={666.667 ns +/- 1.042 ns (320 clocks)} ACTUAL={range=666.880..666.880 ns, intervals=138} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94056131: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[0] Wire protocol        EXPECTED={valid SYNC + stuffed NRZI payload + valid EOP} ACTUAL={valid decoded USB packet} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94056131: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[0] Payload length       EXPECTED={16 bytes} ACTUAL={16 bytes} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94056131: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[0] Payload byte[0]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94056131: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[0] Payload byte[1]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94056131: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[0] Payload byte[2]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94056131: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[0] Payload byte[3]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94056131: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[0] Payload byte[4]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94056131: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[0] Payload byte[5]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94056131: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[0] Payload byte[6]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94056131: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[0] Payload byte[7]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94056131: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[0] Payload byte[8]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94056131: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[0] Payload byte[9]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94056131: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[0] Payload byte[10]     EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94056131: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[0] Payload byte[11]     EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94056131: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[0] Payload byte[12]     EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94056131: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[0] Payload byte[13]     EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94056131: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[0] Payload byte[14]     EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94056131: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[0] Payload byte[15]     EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94056131: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[0] Packet result        EXPECTED={all TX checks pass} ACTUAL={all checks passed} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94948082: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[0] Speed                EXPECTED={LS} ACTUAL={LS} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94948082: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[0] Payload length       EXPECTED={16 bytes} ACTUAL={16 bytes} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94948082: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[0] Payload byte[0]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94948082: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[0] Payload byte[1]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94948082: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[0] Payload byte[2]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94948082: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[0] Payload byte[3]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94948082: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[0] Payload byte[4]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94948082: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[0] Payload byte[5]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94948082: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[0] Payload byte[6]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94948082: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[0] Payload byte[7]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94948082: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[0] Payload byte[8]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94948082: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[0] Payload byte[9]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94948082: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[0] Payload byte[10]     EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94948082: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[0] Payload byte[11]     EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94948082: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[0] Payload byte[12]     EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94948082: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[0] Payload byte[13]     EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94948082: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[0] Payload byte[14]     EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94948082: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[0] Payload byte[15]     EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94948082: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[0] RxError              EXPECTED={0} ACTUAL={0} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94948082: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[0] Overflow             EXPECTED={0} ACTUAL={0} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94948082: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[0] Stuff error          EXPECTED={0} ACTUAL={0} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94948082: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[0] Align error          EXPECTED={0} ACTUAL={0} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94948082: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[0] Line error           EXPECTED={0} ACTUAL={0} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94948082: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[0] SOP marker           EXPECTED={1} ACTUAL={1} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94948082: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[0] EOP marker           EXPECTED={1} ACTUAL={1} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 94948082: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[0] Packet result        EXPECTED={all RX checks pass} ACTUAL={all checks passed} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106741439: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[1] Speed                EXPECTED={FS} ACTUAL={FS} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106741439: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[1] Symbol bit-time      EXPECTED={83.333 ns +/- 1.042 ns (40 clocks)} ACTUAL={range=83.360..83.360 ns, intervals=138} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106741439: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[1] Wire protocol        EXPECTED={valid SYNC + stuffed NRZI payload + valid EOP} ACTUAL={valid decoded USB packet} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106741439: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[1] Payload length       EXPECTED={16 bytes} ACTUAL={16 bytes} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106741439: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[1] Payload byte[0]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106741439: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[1] Payload byte[1]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106741439: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[1] Payload byte[2]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106741439: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[1] Payload byte[3]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106741439: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[1] Payload byte[4]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106741439: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[1] Payload byte[5]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106741439: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[1] Payload byte[6]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106741439: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[1] Payload byte[7]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106741439: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[1] Payload byte[8]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106741439: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[1] Payload byte[9]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106741439: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[1] Payload byte[10]     EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106741439: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[1] Payload byte[11]     EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106741439: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[1] Payload byte[12]     EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106741439: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[1] Payload byte[13]     EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106741439: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[1] Payload byte[14]     EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106741439: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[1] Payload byte[15]     EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106741439: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[1] Packet result        EXPECTED={all TX checks pass} ACTUAL={all checks passed} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106868562: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[1] Speed                EXPECTED={FS} ACTUAL={FS} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106868562: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[1] Payload length       EXPECTED={16 bytes} ACTUAL={16 bytes} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106868562: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[1] Payload byte[0]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106868562: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[1] Payload byte[1]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106868562: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[1] Payload byte[2]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106868562: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[1] Payload byte[3]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106868562: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[1] Payload byte[4]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106868562: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[1] Payload byte[5]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106868562: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[1] Payload byte[6]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106868562: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[1] Payload byte[7]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106868562: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[1] Payload byte[8]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106868562: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[1] Payload byte[9]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106868562: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[1] Payload byte[10]     EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106868562: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[1] Payload byte[11]     EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106868562: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[1] Payload byte[12]     EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106868562: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[1] Payload byte[13]     EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106868562: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[1] Payload byte[14]     EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106868562: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[1] Payload byte[15]     EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106868562: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[1] RxError              EXPECTED={0} ACTUAL={0} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106868562: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[1] Overflow             EXPECTED={0} ACTUAL={0} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106868562: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[1] Stuff error          EXPECTED={0} ACTUAL={0} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106868562: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[1] Align error          EXPECTED={0} ACTUAL={0} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106868562: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[1] Line error           EXPECTED={0} ACTUAL={0} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106868562: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[1] SOP marker           EXPECTED={1} ACTUAL={1} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106868562: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[1] EOP marker           EXPECTED={1} ACTUAL={1} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 106868562: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[1] Packet result        EXPECTED={all RX checks pass} ACTUAL={all checks passed} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 107274943: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[2] Speed                EXPECTED={HS} ACTUAL={HS} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 107274943: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[2] Symbol bit-time      EXPECTED={2.083 ns +/- 1.042 ns (1 clocks)} ACTUAL={range=2.084..2.084 ns, intervals=167} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 107274943: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[2] Wire protocol        EXPECTED={valid SYNC + stuffed NRZI payload + valid EOP} ACTUAL={valid decoded USB packet} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 107274943: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[2] Payload length       EXPECTED={16 bytes} ACTUAL={16 bytes} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 107274943: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[2] Payload byte[0]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 107274943: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[2] Payload byte[1]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 107274943: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[2] Payload byte[2]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 107274943: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[2] Payload byte[3]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 107274943: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[2] Payload byte[4]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 107274943: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[2] Payload byte[5]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 107274943: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[2] Payload byte[6]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 107274943: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[2] Payload byte[7]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 107274943: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[2] Payload byte[8]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 107274943: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[2] Payload byte[9]      EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 107274943: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[2] Payload byte[10]     EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 107274943: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[2] Payload byte[11]     EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 107274943: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[2] Payload byte[12]     EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 107274943: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[2] Payload byte[13]     EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 107274943: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[2] Payload byte[14]     EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 107274943: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[2] Payload byte[15]     EXPECTED={0x55} ACTUAL={0x55} RESULT=PASS
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 107274943: uvm_test_top.envh.sb [USB_COMPARE] [TX] PKT[2] Packet result        EXPECTED={all TX checks pass} ACTUAL={all checks passed} RESULT=PASS
+UVM_ERROR ../tests/usb_phy_base_test.sv(87) @ 129317410: uvm_test_top [USB_RX_TIMEOUT] RX packet did not complete: observed=2 target=3 timeout=10576 clocks
+UVM_INFO ../tests/usb_phy_base_test.sv(789) @ 129559154: uvm_test_top [USB_TEST] Completed scenario PHY-14
+UVM_INFO /tools/cadence_march2021/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_objection.svh(1268) @ 129559154: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO ../env/usb_phy_scoreboard.sv(40) @ 129559154: uvm_test_top.envh.sb [USB_COMPARE] [RX] PKT[2] Unmatched expected packets EXPECTED={0 remaining expected} ACTUAL={1 peer packet(s) were not observed} RESULT=FAIL
+UVM_ERROR ../env/usb_phy_scoreboard.sv(493) @ 129559154: uvm_test_top.envh.sb [USB_RX_SB] 1 legal peer RX packets were not observed
+UVM_INFO ../env/usb_phy_coverage.sv(41) @ 129559154: uvm_test_top.envh.coverage [USB_COV] USB PHY functional coverage = 51.33%
+UVM_INFO ../env/usb_phy_scoreboard.sv(510) @ 129559154: uvm_test_top.envh.sb [USB_SB_REPORT] 
+================ USB PHY SCOREBOARD ================
+TX packets=3 bytes=48 errors=0
+RX packets=2 bytes=32 errors=1
+CHECKS: PASS=115 FAIL=1
+OVERALL RESULT=FAIL
+=====================================================
+UVM_ERROR ../env/usb_phy_scoreboard.sv(512) @ 129559154: uvm_test_top.envh.sb [USB_SB_REPORT] USB PHY scoreboard reported mismatches
+
+--- UVM Report catcher Summary ---
+
+
+Number of demoted UVM_FATAL reports  :    0
+Number of demoted UVM_ERROR reports  :    0
+Number of demoted UVM_WARNING reports:    0
+Number of caught UVM_FATAL reports   :    0
+Number of caught UVM_ERROR reports   :    0
+Number of caught UVM_WARNING reports :    0
+
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :  123
+UVM_WARNING :    0
+UVM_ERROR :    3
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TEST_DONE]     1
+[USB_COMPARE]   116
+[USB_COV]     1
+[USB_RX_SB]     1
+[USB_RX_TIMEOUT]     1
+[USB_SB_REPORT]     2
+[USB_TEST]     2
+[UVMTOP]     1
+Simulation complete via $finish(1) at time 129559154 PS + 46
+/tools/cadence_march2021/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_root.svh:457     $finish;
+xcelium> exit
+xmsim: *N,COVCGN: Coverage configuration file command "set_covergroup -new_instance_reporting" can be specified to improve the scoping and naming of covergroup instances. It may be noted that subsequent merging of a coverage database saved with this command and a coverage database saved without this command is not allowed.
+xmsim: *W,CGDEFN: Default name "worklib.uvm_pkg::.cg_usb_phy" will be generated for covergroup instance "cg_usb_phy" as the name of the covergroup instance is not specified explicitly: ../env/usb_phy_coverage.sv, 6.
+
+coverage setup:
+  workdir  :  ./cov_work
+  dutinst  :  tb_top(tb_top)
+  scope    :  scope
+  testname :  test_sv1
+
+coverage files:
+  model(design data) :  ./cov_work/scope/icc_43d1a70d_75e05eae.ucm
+  data               :  ./cov_work/scope/test_sv1/icc_43d1a70d_75e05eae.ucd
+TOOL:	xrun(64)	20.09-s009: Exiting on Dec 03, 2026 at 08:44:44 IST  (total: 00:00:10)

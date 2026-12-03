@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 interface usb_phy_if #(
   parameter int WIDTH = 8
 )(input logic clk);
@@ -54,3 +55,4 @@ interface usb_phy_if #(
   modport PHY_DRIVER(clocking cb_drv, input clk);
   modport PHY_MONITOR(clocking cb_mon, input clk);
 endinterface
+

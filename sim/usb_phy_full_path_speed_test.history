@@ -1,0 +1,1 @@
+s1(03Dec2026:08:44:34):  xrun -64bit -uvm -sv -access +rwc -coverage all -timescale 1ns/1ps -f filelist.f -top tb_top +UVM_TESTNAME=usb_phy_full_path_speed_test -svseed 1 +USB_RANDOM_PKTS=500 -l usb_phy_full_path_speed_test.log 

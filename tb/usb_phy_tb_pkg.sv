@@ -1,4 +1,4 @@
-//`timescale 1ns/1ps
+`timescale 1ns/1ps
 package usb_phy_tb_pkg;
   import uvm_pkg::*;
   import usb_phy_pkg::*;
@@ -52,3 +52,4 @@ package usb_phy_tb_pkg;
   `include "usb_phy_tx_latency_phase_test.sv"
 
 endpackage
+

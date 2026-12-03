@@ -1,0 +1,33 @@
+PHY-01 usb_phy_reset_clock_mode_test
+PHY-02 usb_phy_tx_sie_protocol_test
+PHY-03 usb_phy_tx_encoding_test
+PHY-04 usb_phy_tx_eop_packet_test
+PHY-05 usb_phy_cdr_lock_recovery_test
+PHY-06 usb_phy_cdr_timing_stress_test
+PHY-07 usb_phy_rx_valid_packet_test
+PHY-08 usb_phy_rx_sync_guard_test
+PHY-09 usb_phy_rx_eop_line_fault_test
+PHY-10 usb_phy_rx_stuff_align_test
+PHY-11 usb_phy_rx_bus_reset_test
+PHY-12 usb_phy_rx_elastic_flow_test
+PHY-13 usb_phy_rx_elastic_overflow_test
+PHY-14 usb_phy_full_path_speed_test
+PHY-16 usb_phy_tx_random_traffic_test
+PHY-17 usb_phy_rx_random_packet_test
+PHY-18 usb_phy_rx_random_fault_recovery_test
+PHY-19 usb_phy_cdr_random_timing_test
+PHY-20 usb_phy_elastic_random_stress_test
+PHY-21 usb_phy_mixed_path_random_regression_test
+PHY-22 usb_phy_hs_reset_chirp_gap_test EXPECTED_BLOCKED
+PHY-23 usb_phy_suspend_resume_gap_test EXPECTED_BLOCKED
+PHY-24 usb_phy_port_detect_gap_test EXPECTED_BLOCKED
+PHY-25 usb_phy_testmode_hub_gap_test EXPECTED_BLOCKED
+PHY-26 usb_phy_rx_encoding_error_test
+PHY-27 usb_phy_rx_line_reset_error_test
+PHY-28 usb_phy_rx_buffer_error_test
+PHY-29 usb_phy_tx_data_rate_clk_test
+PHY-30 usb_phy_tx_line_integrity_test
+PHY-31 usb_phy_tx_inter_packet_gap_test
+PHY-32 usb_phy_tx_max_length_test
+PHY-33 usb_phy_tx_sie_contract_violation_test EXPECTED_ASSERTION
+PHY-34 usb_phy_tx_latency_phase_test

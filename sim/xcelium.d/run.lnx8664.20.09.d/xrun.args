@@ -1,0 +1,16 @@
+//
+// File created by:  xrun
+// Do not modify this file
+//
+-64bit
+-uvm
+-sv
+-access
++rwc
+-f
+filelist.f
+-top
+tb_top
+-elaborate
+-l
+compile.log

@@ -1,0 +1,13 @@
+class usb_phy_rx_random_packet_test extends usb_phy_base_test;
+  `uvm_component_utils(usb_phy_rx_random_packet_test)
+
+  function new(string name="usb_phy_rx_random_packet_test", uvm_component parent=null);
+    super.new(name,parent);
+  endfunction
+
+  task run_phase(uvm_phase phase);
+    phase.raise_objection(this);
+    run_scenario("PHY-17");
+    phase.drop_objection(this);
+  endtask
+endclass

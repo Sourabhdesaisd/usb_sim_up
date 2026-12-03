@@ -217,7 +217,7 @@ set id [waveform add -signals  {
 	wave::tb_top.dut.sie_ready
 	} ]
 
-waveform xview limits 884025.082ns 886988.036ns
+waveform xview limits 101810.737ns 129559.154ns
 
 #
 # Waveform Window Links

@@ -308,7 +308,11 @@ class usb_phy_base_test extends uvm_test;
     return v;
   endfunction
 
-  function automatic void make_payload(ref byte unsigned q[$], int length, int pattern_id=-1);
+  function automatic void make_payload(
+      ref byte unsigned q[$],
+      input int length,
+      input int pattern_id = -1
+  );
     q.delete();
     for (int i=0; i<length; i++) begin
       if (pattern_id < 0) q.push_back($urandom);
@@ -795,3 +799,4 @@ class usb_phy_base_test extends uvm_test;
       `uvm_error("PHY-29",$sformatf("TX bit_tick period mismatch speed=%s measured=%0.3f ns expected=%0d clocks",speed.name(),t1-t0,expected_cycles))
   endtask
 endclass
+

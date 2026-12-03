@@ -11,6 +11,9 @@
 filelist.f
 -top
 tb_top
--elaborate
++UVM_TESTNAME=usb_phy_tx_sie_protocol_test
+-svseed
+1
++USB_RANDOM_PKTS=500
 -l
-compile.log
+usb_phy_tx_sie_protocol_test.log

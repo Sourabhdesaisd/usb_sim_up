@@ -1,4 +1,4 @@
-`timescale 1ns/1ps
+//`timescale 1ns/1ps
 package usb_phy_tb_pkg;
   import uvm_pkg::*;
   import usb_phy_pkg::*;

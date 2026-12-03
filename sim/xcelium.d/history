@@ -2,4 +2,5 @@
 // File created by:  xrun
 // Do not modify this file
 
-s1::(03Dec2026:07:10:55):( xrun -64bit -uvm -sv -access +rwc -f filelist.f -top tb_top -elaborate -l compile.log )
+s1::(03Dec2026:08:05:56):( xrun -64bit -uvm -sv -access +rwc -f filelist.f -top tb_top -elaborate -l compile.log )
+s2::(03Dec2026:08:11:59):( xrun -64bit -uvm -sv -access +rwc -f filelist.f -top tb_top +UVM_TESTNAME=usb_phy_tx_sie_protocol_test -svseed 1 +USB_RANDOM_PKTS=500 -l usb_phy_tx_sie_protocol_test.log )

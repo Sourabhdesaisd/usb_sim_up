@@ -1,4 +1,4 @@
-`timescale 1ns/1fs
+//`timescale 1ns/1fs
 
 module tb_top;
   import uvm_pkg::*;

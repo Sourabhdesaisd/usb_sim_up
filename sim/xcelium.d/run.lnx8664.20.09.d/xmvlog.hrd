@@ -1,0 +1,29 @@
+//
+// File created by:  xrun
+// Do not modify this file
+//
+-sv
+-INCDIR
+../rtl
+-INCDIR
+../interface
+-INCDIR
+../tb
+-INCDIR
+../agents/sie_agent
+-INCDIR
+../agents/usb_bus_agent
+-INCDIR
+../reference_model
+-INCDIR
+../env
+-INCDIR
+../sequences
+-INCDIR
+../tests
+-I_INCDIR
+/tools/cadence_march2021/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src
+-DEFINE
+USE_PARAMETERIZED_WRAPPER
+-I_INCDIR
+/tools/cadence_march2021/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/additions/sv
